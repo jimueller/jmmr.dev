@@ -58,7 +58,7 @@ jobs:
   # Deployment job
   deploy:
     environment:
-      name: prod 
+      name: prod
     runs-on: ubuntu-latest
     needs: build
     steps:
@@ -67,15 +67,40 @@ jobs:
         with:
           name: public
           path: public
+
       - name: gzip files
-        shell: bash
         run: gzip --recursive --keep --verbose public
-      - name: Rsync Deploy
-        uses: burnett01/rsync-deployments@5.2.1
-        with:
-          switches: -avr --delete
-          remote_host: ${{ secrets.HOST }}
-          remote_port: ${{ secrets.PORT }}  
+
+      - name: Rsync deploy
+        env:
+          DEPLOY_HOST: ${{ secrets.HOST }}
+          DEPLOY_PORT: ${{ secrets.PORT }}
+          DEPLOY_USER: ${{ secrets.USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+          DEPLOY_KEY: ${{ secrets.KEY }}
+          DEPLOY_KEY_PASS: ${{ secrets.PASSPHRASE }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p ~/.ssh
+
+          # Pin the server's host key (from a secret) instead of trusting whatever answers
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+          # Load the passphrase-protected key into an agent, non-interactively
+          printf '#!/bin/sh\nprintf "%%s\\n" "$DEPLOY_KEY_PASS"\n' > "$RUNNER_TEMP/askpass"
+          chmod 700 "$RUNNER_TEMP/askpass"
+          printf '%s\n' "$DEPLOY_KEY" > "$RUNNER_TEMP/deploy_key"
+          eval "$(ssh-agent -s)" > /dev/null
+          SSH_ASKPASS="$RUNNER_TEMP/askpass" SSH_ASKPASS_REQUIRE=force DISPLAY=none \
+            ssh-add "$RUNNER_TEMP/deploy_key"
+          rm -f "$RUNNER_TEMP/deploy_key" "$RUNNER_TEMP/askpass"
+
+          rsync -av --delete \
+            --rsync-path=/usr/local/bin/rsync \
+            -e "ssh -p ${DEPLOY_PORT:-22} -o StrictHostKeyChecking=yes" \
+            public/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/" 
           remote_user: ${{ secrets.USER }}
           remote_key: ${{ secrets.KEY }}
           remote_key_pass: ${{ secrets.PASSPHRASE }}
