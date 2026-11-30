@@ -85,7 +85,7 @@ jobs:
           umask 077
           mkdir -p ~/.ssh
 
-          # Pin the server's host key (from a secret) instead of trusting whatever answers
+          # Pin the server's host key (from a secret)
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
 
           # Load the passphrase-protected key into an agent, non-interactively
@@ -97,10 +97,11 @@ jobs:
             ssh-add "$RUNNER_TEMP/deploy_key"
           rm -f "$RUNNER_TEMP/deploy_key" "$RUNNER_TEMP/askpass"
 
+          SSH_OPTS="-p ${DEPLOY_PORT:-22} -o StrictHostKeyChecking=yes"
+
           rsync -av --delete \
-            --rsync-path=/usr/local/bin/rsync \
-            -e "ssh -p ${DEPLOY_PORT:-22} -o StrictHostKeyChecking=yes" \
-            public/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/" 
+            -e "ssh $SSH_OPTS" \
+            public/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/"
           remote_user: ${{ secrets.USER }}
           remote_key: ${{ secrets.KEY }}
           remote_key_pass: ${{ secrets.PASSPHRASE }}
