@@ -1,11 +1,12 @@
 baseURL = "/"
-languageCode = "en-us"
+locale = "en-US"
 title = "jmmr | software dev log"
 theme = "hugo-classic"
 ignoreFiles = ["\\.Rmd$", "_files$", "_cache$"]
-footnotereturnlinkcontents = "↩"
 
 [markup]
+    [markup.goldmark.extensions.footnote]
+        backlinkHTML = "↩"
     [markup.highlight]
         codeFences = true
         guessSyntax = false

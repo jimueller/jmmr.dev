@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ .Site.LanguageCode }}">
+<html lang="{{ .Site.Language.Locale }}">
 
 <head>
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
@@ -14,8 +14,8 @@
   {{ hugo.Generator }}
   <title>{{ .Title }} | {{ .Site.Title }}</title>
 
-  {{ $sassOpts := (dict "enableSourceMap" true "outputStyle" "compressed")}}
-  {{ $style := resources.Get "styles/critical.scss" | toCSS $sassOpts | fingerprint }}
+  {{ $sassOpts := dict "transpiler" "dartsass" "enableSourceMap" true "outputStyle" "compressed" }}
+  {{ $style := resources.Get "styles/critical.scss" | css.Sass $sassOpts | fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
 </head>
 
