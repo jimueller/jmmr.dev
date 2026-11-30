@@ -1,4 +1,4 @@
-baseURL = "/"
+baseURL = "https://jmmr.dev/"
 locale = "en-US"
 title = "jmmr | software dev log"
 theme = "hugo-classic"
@@ -16,9 +16,6 @@ ignoreFiles = ["\\.Rmd$", "_files$", "_cache$"]
         noClasses = true
         style = "vs"
         tabWidth = 2
-
-[permalinks]
-    post = "/post/:year/:month/:day/:slug/"
 
 [[menu.main]]
     name = "Categories"

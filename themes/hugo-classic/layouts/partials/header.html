@@ -12,11 +12,13 @@
   <meta name="description"
     content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.Description }}{{ end }}" />
   {{ hugo.Generator }}
-  <title>{{ .Title }} | {{ .Site.Title }}</title>
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
 
-  {{ $sassOpts := dict "transpiler" "dartsass" "enableSourceMap" true "outputStyle" "compressed" }}
+  {{ $sassOpts := dict "transpiler" "dartsass" "enableSourceMap" hugo.IsServer "outputStyle" "compressed" }}
   {{ $style := resources.Get "styles/critical.scss" | css.Sass $sassOpts | fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
 </head>
+
+<body>
 
 {{ partial "head_custom.html" . }}

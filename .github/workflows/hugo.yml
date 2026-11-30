@@ -15,6 +15,9 @@ concurrency:
   group: "publish"
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 # Default to bash
 defaults:
   run:
@@ -25,6 +28,7 @@ jobs:
     environment:
       name: prod
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     env:
       HUGO_VERSION: 0.170.1
       DART_SASS_VERSION: 1.108.2
@@ -40,18 +44,10 @@ jobs:
           echo "${{ runner.temp }}/dart-sass" >> "$GITHUB_PATH"
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          submodules: recursive
-          fetch-depth: 0
       - name: Build with Hugo
         env:
-          # For maximum backward compatibility with Hugo modules
           HUGO_ENVIRONMENT: production
-          HUGO_ENV: production
-        run: |
-          hugo \
-            --gc \
-            --minify
+        run: hugo --minify
 
       - name: gzip files
         run: gzip --recursive --keep --verbose public
@@ -84,6 +80,6 @@ jobs:
 
           SSH_OPTS="-p ${DEPLOY_PORT:-22} -o StrictHostKeyChecking=yes"
 
-          rsync -av --delete \
+          rsync -av --checksum --delete \
             -e "ssh $SSH_OPTS" \
             public/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/"

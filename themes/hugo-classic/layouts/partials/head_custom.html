@@ -1,7 +1,7 @@
 <header class="site-header">
   {{ $title := lower .Title }}
   {{ $section := lower .Section }}
-  <a class="home {{ if .IsHome }}current{{ end }}" href="{{ .Site.BaseURL }}"
+  <a class="home {{ if .IsHome }}current{{ end }}" href="{{ "/" | relURL }}"
     >~/{{ lower .Site.Title }}</a
   >
 
