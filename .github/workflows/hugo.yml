@@ -32,6 +32,7 @@ jobs:
     env:
       HUGO_VERSION: 0.170.1
       DART_SASS_VERSION: 1.108.2
+      LIBJXL_VERSION: 0.11.1
     steps:
       - name: Install Hugo CLI
         run: |
@@ -42,6 +43,12 @@ jobs:
           wget -qO- https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz \
             | tar -xz -C ${{ runner.temp }}
           echo "${{ runner.temp }}/dart-sass" >> "$GITHUB_PATH"
+      - name: Install JPEG XL encoder
+        run: |
+          mkdir -p ${{ runner.temp }}/libjxl
+          wget -qO- https://github.com/libjxl/libjxl/releases/download/v${LIBJXL_VERSION}/jxl-linux-x86_64-static-v${LIBJXL_VERSION}.tar.gz \
+            | tar -xz -C ${{ runner.temp }}/libjxl tools/cjxl
+          echo "${{ runner.temp }}/libjxl/tools" >> "$GITHUB_PATH"
       - name: Checkout
         uses: actions/checkout@v7
       - name: Build with Hugo
@@ -49,8 +56,15 @@ jobs:
           HUGO_ENVIRONMENT: production
         run: hugo --minify
 
+      - name: Encode progressive JPEG XL images
+        run: scripts/encode-jxl.sh public
+
       - name: gzip files
-        run: gzip --recursive --keep --verbose public
+        # Images are already compressed; gzipping them only wastes space.
+        run: |
+          find public -type f ! \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.gif' \
+            -o -iname '*.webp' -o -iname '*.avif' -o -iname '*.jxl' -o -iname '*.gz' \) \
+            -exec gzip --keep --verbose {} +
 
       - name: Rsync deploy
         env:

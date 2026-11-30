@@ -1,0 +1,23 @@
+{{- /* Overrides Hugo's built-in figure shortcode to emit a multi-format <picture>. */ -}}
+<figure{{ with .Get "class" }} class="{{ . }}"{{ end }}>
+  {{- with .Get "link" }}<a href="{{ . }}"{{ with $.Get "target" }} target="{{ . }}"{{ end }}{{ with $.Get "rel" }} rel="{{ . }}"{{ end }}>{{ end -}}
+  {{- partial "picture.html" (dict
+      "src" (.Get "src")
+      "page" .Page
+      "alt" (or (.Get "alt") (.Get "caption" | plainify) (.Get "title"))
+      "sizes" (.Get "sizes")
+      "loading" (.Get "loading")
+    ) -}}
+  {{- if .Get "link" }}</a>{{ end -}}
+  {{- if or (.Get "title") (.Get "caption") (.Get "attr") }}
+  <figcaption>
+    {{- with .Get "title" }}<h4>{{ . }}</h4>{{ end -}}
+    {{- if or (.Get "caption") (.Get "attr") }}<p>
+      {{- .Get "caption" | markdownify -}}
+      {{- with .Get "attrlink" }}<a href="{{ . }}">{{ end -}}
+      {{- .Get "attr" | markdownify -}}
+      {{- if .Get "attrlink" }}</a>{{ end }}</p>
+    {{- end }}
+  </figcaption>
+  {{- end }}
+</figure>

@@ -1,0 +1,7 @@
+{{- /* Markdown ![alt](src "title") images get the same multi-format <picture> as the figure shortcode. */ -}}
+{{- partial "picture.html" (dict
+    "src" .Destination
+    "page" .Page
+    "alt" .PlainText
+    "title" .Title
+  ) -}}

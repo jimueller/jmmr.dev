@@ -1,0 +1,78 @@
+{{- /*
+  Responsive <picture> with modern formats and a universal fallback.
+
+  Context (dict):
+    src     string  required  path under assets/ (or a page resource name)
+    page    Page    required
+    alt     string
+    title   string
+    class   string
+    sizes   string  default "(max-width: 900px) 100vw, 900px"
+    loading string  default "lazy"
+
+  Source order (browser picks the first type it supports):
+    image/jxl   progressive JPEG XL, encoded after the Hugo build by
+                scripts/encode-jxl.sh (one .jxl next to each fallback file).
+                Production builds only (HUGO_ENVIRONMENT=production or plain
+                `hugo`), since `hugo server` never runs the encoder.
+    image/avif  Hugo
+    image/webp  Hugo
+    <img>       PNG/JPEG fallback in the original format, Hugo
+
+  Images that Hugo can't process (SVG, GIF, remote URLs) are emitted as a
+  plain <img>.
+*/ -}}
+{{- $src := .src -}}
+{{- $page := .page -}}
+{{- $alt := .alt | default "" -}}
+{{- $sizes := .sizes | default "(max-width: 900px) 100vw, 900px" -}}
+{{- $loading := .loading | default "lazy" -}}
+{{- $widths := slice 480 800 1200 1800 -}}
+
+{{- $img := "" -}}
+{{- if not (urls.Parse $src).IsAbs -}}
+  {{- $img = or ($page.Resources.Get $src) (resources.Get (strings.TrimPrefix "/" $src)) -}}
+{{- end -}}
+
+{{- if and $img (in (slice "png" "jpeg" "jpg") $img.MediaType.SubType) -}}
+  {{- $fmt := cond (eq $img.MediaType.SubType "png") "png" "jpg" -}}
+  {{- $q := cond (eq $fmt "png") "" " q85" -}}
+
+  {{- /* Every width below the original, plus the original width itself. */ -}}
+  {{- $ws := slice -}}
+  {{- range $widths }}{{ if lt . $img.Width }}{{ $ws = $ws | append . }}{{ end }}{{ end -}}
+  {{- $ws = $ws | append $img.Width -}}
+
+  {{- $fallback := slice -}}
+  {{- $avif := slice -}}
+  {{- $webp := slice -}}
+  {{- $jxl := slice -}}
+  {{- $largest := "" -}}
+  {{- range $ws -}}
+    {{- $f := $img.Process (printf "resize %dx %s%s" . $fmt $q) -}}
+    {{- $largest = $f -}}
+    {{- $fallback = $fallback | append (printf "%s %dw" $f.RelPermalink .) -}}
+    {{- $jxl = $jxl | append (printf "%s.jxl %dw" (strings.TrimSuffix (path.Ext $f.RelPermalink) $f.RelPermalink) .) -}}
+    {{- $avif = $avif | append (printf "%s %dw" ($img.Process (printf "resize %dx avif q70" .)).RelPermalink .) -}}
+    {{- $webp = $webp | append (printf "%s %dw" ($img.Process (printf "resize %dx webp q80" .)).RelPermalink .) -}}
+  {{- end -}}
+<picture>
+  {{- /* Only production builds run encode-jxl.sh; `hugo server` has no .jxl files. */}}
+  {{- if hugo.IsProduction }}
+  <source type="image/jxl" srcset="{{ delimit $jxl ", " }}" sizes="{{ $sizes }}">
+  {{- end }}
+  <source type="image/avif" srcset="{{ delimit $avif ", " }}" sizes="{{ $sizes }}">
+  <source type="image/webp" srcset="{{ delimit $webp ", " }}" sizes="{{ $sizes }}">
+  <img src="{{ $largest.RelPermalink }}" srcset="{{ delimit $fallback ", " }}" sizes="{{ $sizes }}"
+    width="{{ $largest.Width }}" height="{{ $largest.Height }}" alt="{{ $alt }}"
+    {{- with .title }} title="{{ . }}"{{ end }}
+    {{- with .class }} class="{{ . }}"{{ end }} loading="{{ $loading }}" decoding="async">
+</picture>
+{{- else -}}
+  {{- $url := $src -}}
+  {{- with $img }}{{ $url = .RelPermalink }}{{ end -}}
+<img src="{{ $url }}" alt="{{ $alt }}"
+  {{- with .title }} title="{{ . }}"{{ end }}
+  {{- with .class }} class="{{ . }}"{{ end }}
+  {{- with $img }}{{ if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}{{ end }} loading="{{ $loading }}" decoding="async">
+{{- end -}}
