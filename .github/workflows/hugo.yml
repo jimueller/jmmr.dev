@@ -102,8 +102,3 @@ jobs:
           rsync -av --delete \
             -e "ssh $SSH_OPTS" \
             public/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/"
-          remote_user: ${{ secrets.USER }}
-          remote_key: ${{ secrets.KEY }}
-          remote_key_pass: ${{ secrets.PASSPHRASE }}
-          path: public/
-          remote_path: ${{ secrets.DEPLOY_PATH }}
