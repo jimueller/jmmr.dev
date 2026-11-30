@@ -2,10 +2,12 @@
 <html lang="{{ .Site.Language.Locale }}">
 
 <head>
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16.png">
-  <link rel="manifest" href="/images/site.webmanifest">
+  {{- /* Fingerprinted so everything under /images can be cached long-term. */}}
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ (resources.Get "images/apple-touch-icon.png" | fingerprint).RelPermalink }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ (resources.Get "images/favicon-32x32.png" | fingerprint).RelPermalink }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ (resources.Get "images/favicon-16x16.png" | fingerprint).RelPermalink }}">
+  {{- $manifest := resources.Get "images/site.webmanifest" | resources.ExecuteAsTemplate "images/site.webmanifest" . | fingerprint }}
+  <link rel="manifest" href="{{ $manifest.RelPermalink }}">
 
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
