@@ -11,7 +11,7 @@
   {{- if .Get "link" }}</a>{{ end -}}
   {{- if or (.Get "title") (.Get "caption") (.Get "attr") }}
   <figcaption>
-    {{- with .Get "title" }}<h4>{{ . }}</h4>{{ end -}}
+    {{- with .Get "title" }}<p class="figure-title"><strong>{{ . }}</strong></p>{{ end -}}
     {{- if or (.Get "caption") (.Get "attr") }}<p>
       {{- .Get "caption" | markdownify -}}
       {{- with .Get "attrlink" }}<a href="{{ . }}">{{ end -}}

@@ -1,5 +1,9 @@
 {{ partial "header.html" . }}
 
-404 - You once were found. But now you're lost.
+<main id="main" class="content-wrapper">
+  <h1>Page not found</h1>
+  <p>404 - You once were found. But now you're lost.</p>
+  <p><a href="{{ "/" | relURL }}">Go to the home page</a></p>
+</main>
 
 {{ partial "footer.html" . }}

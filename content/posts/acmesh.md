@@ -13,7 +13,7 @@ slug: acmesh
 
 After a FreeBSD upgrade seemed to break my Certbot certificate renewal process, I decided to switch to use [acme.sh](https://acme.sh/) instead. The process was pretty straightfoward and I like the idea of just using a basic shell script to manage certificates.
 
-# Install acme.sh
+## Install acme.sh
 
 This step was simple, using the `curl` method.
 
@@ -21,7 +21,7 @@ This step was simple, using the `curl` method.
 curl https://get.acme.sh | sh -s email=my@example.com
 ```
 
-# Issue a cert
+## Issue a cert
 
 This site is a FreeBSD droplet on Digital Ocean using Digital Ocean DNS.
 
@@ -33,7 +33,7 @@ Then issued a cert.
 acme.sh --issue --dns dns_dgon -d jmmr.dev -d www.jmmr.dev
 ```
 
-# Install the Cert for lighttpd
+## Install the Cert for lighttpd
 
 Once the certs are issued, these need to be copied to where lighttpd is looking for them. First thing is to confirm where this is by checking the `lighttpd.conf` file's `ssl.privkey` and `ssl.pemfile` settings.
 
@@ -59,6 +59,6 @@ acme.sh --install-cert -d jmmr.dev \
 --reloadcmd     "service lighttpd restart"
 ```
 
-# That's it
+## That's it
 
 acme.sh installed a cron job to check daily and renew certs if needed.

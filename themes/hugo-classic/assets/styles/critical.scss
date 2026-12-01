@@ -3,6 +3,9 @@
  */
 
 html {
+  /* Explicit light canvas so dark-defaulting browsers don't put #444 text on black. */
+  color-scheme: light;
+  background: #fff;
   font-family: Helvetica Neue, Helvetica, Arial, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol";
 }
@@ -42,7 +45,7 @@ output:
 .article-meta,
 .menu a {
   text-decoration: none;
-  background: #1e90ff;
+  background: #0b63ce;
   color: #fff;
   padding: 5px;
   /* border-radius: 5px; */
@@ -52,26 +55,30 @@ output:
 }
 
 .article-meta a {
-  color: #0cffa9;
+  color: #fff;
+  text-decoration: underline;
 }
 
-.terms {
+.article-meta .terms {
   font-size: 0.9em;
   font-weight: bold;
   color: #fff;
 }
 
-.terms > a {
+.article-meta .terms > a {
+  display: inline-block;
   font-weight: normal;
   background: #0cffa9;
-  color: #555;
-  font-size: 0.8em;
-  padding: 0.15em;
+  color: #333;
+  font-size: 0.95rem;
+  padding: 0.2em 0.5em;
+  margin: 0.15em 0.1em;
   border-radius: 3px;
+  text-decoration: none;
 }
 
-.terms > a:hover {
-  text-decoration: none;
+.article-meta .terms > a:hover {
+  text-decoration: underline;
 }
 
 .menu,
@@ -94,7 +101,7 @@ footer a {
 }
 
 a {
-  color: #436de6;
+  color: #0b63ce;
   text-decoration: none;
 }
 
@@ -108,8 +115,8 @@ header.site-header {
   flex-flow: row wrap;
   justify-content: space-between;
   font-size: 1rem;
-  background: #1e90ff;
-  border-bottom: 1px solid #463de6;
+  background: #0b63ce;
+  border-bottom: 1px solid #084a9a;
 
   .home,
   .feed {
@@ -172,13 +179,43 @@ video {
   height: auto;
 }
 main {
+  display: block;
+}
+
+.post-body {
   hyphens: auto;
   margin-left: auto;
   margin-right: auto;
-  line-height: 1.3em;
-  hyphens: auto;
-  display: block;
+  line-height: 1.5;
   font-size: 1.1em;
+
+  /* Links in prose need more than color to stand out from body text. */
+  a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+/* Visually hidden until focused. */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 0.5em 1em;
+  background: #fff;
+  color: #0b63ce;
+  font-weight: bold;
+
+  &:focus {
+    left: 0.5em;
+    top: 0.5em;
+  }
+}
+
+.back-home {
+  display: inline-block;
+  margin-top: 1em;
 }
 
 blockquote {

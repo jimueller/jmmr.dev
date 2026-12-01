@@ -7,12 +7,12 @@ categories:
 slug: openbsd-admin
 ---
 
-# Upgrades
+## Upgrades
 
 OpenBSD uses [sysupgrade](https://man.openbsd.org/sysupgrade) for unattended upgrades, this is the easiest way.
 
 After the upgrade, remember to update packages with `pkg_add -u`
 
-## Patches
+### Patches
 
 Run `syspatch`

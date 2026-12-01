@@ -16,11 +16,11 @@ I don't use RSS readers much these days, not since Google killed Reader. However
 
 I decided it would be good to host this on my Digital Ocean droplet that's hosting this site, since I don't really want to host anything public from my home network. Also, the blog doesn't get much (any? its ok) traffic so that should be no issue.
 
-# Create Sub-domian
+## Create Sub-domian
 
 First step was to setup a subdomain to access it from. I went to the Digital Ocean control panel and created a new A record for the subdomain (rdr.jmmr.dev) pointing to my droplet. Often this is easier to manage when setting up a reverse proxy, but it does look like miniflux can handle it. Even so, I hadn't used lighttpd as a reverse proxy before, so I'd prefer to keep it simple. In hindsight, this probably would have been fine.
 
-# Install Postgres
+## Install Postgres
 
 Miniflux uses postgres, so I installed the postgres packages required. Miniflux does need the hstore extension which is in the contrib package and won't be in most "postgres install" references, so don't forget that one. I first searched `pkg` for the postgresql13 packages (latest stable version)
 
@@ -61,7 +61,7 @@ sudo sysrc postgresql_enable=YES
 sudo service postgresql start
 ```
 
-# Install miniflux and configure DB
+## Install miniflux and configure DB
 
 And then installed miniflux (this probably can be done at the same time as postgres)
 
@@ -138,7 +138,7 @@ sudo sysrc enable_miniflux=YES
 sudo service miniflux start
 ```
 
-# Configure lighttpd to reverse proxy requests to miniflux
+## Configure lighttpd to reverse proxy requests to miniflux
 
 Lighttpd is already running this blog on jmmr.dev, so I needed to proxy request for `rdr.jmmr.dev` to miniflux. Lighttpd has [mod_proxy](https://redmine.lighttpd.net/projects/1/wiki/Docs_ModProxy) for this task.
 
@@ -175,7 +175,7 @@ And finally restarted lighttpd to pick up the new config.
 sudo service lighttpd restart
 ```
 
-# Let's Encrypt
+## Let's Encrypt
 
 Next I needed to update my LE cert to also be valid for the new subdomain. Let's encrypt has a handy command, expand, to add an additional DNS name to an existing configuration.
 
@@ -189,6 +189,6 @@ At this point, certbot had generated a new cert, and lighttpd needs a restart to
 sudo service lighttpd restart
 ```
 
-# Final setup
+## Final setup
 
 Miniflux was now being served up via https. I logged in with the admin user and created a non-admin user for myself. I then imported an OPML feed I had backed up from Google Reader.

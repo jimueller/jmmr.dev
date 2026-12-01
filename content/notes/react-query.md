@@ -8,7 +8,6 @@ tags:
 slug: react-query
 ---
 
-# React Query Notes
 
 ## Query Key
 

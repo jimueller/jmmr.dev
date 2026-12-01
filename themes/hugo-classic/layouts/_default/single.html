@@ -1,4 +1,6 @@
 {{ partial "header.html" . }}
+<main id="main">
+<article>
 <div class="article-meta">
   <h1><span class="title">{{ .Title | markdownify }}</span></h1>
 
@@ -15,14 +17,17 @@
 {{ .TableOfContents }}
 {{ end }}
 <div class="content-wrapper">
-  <main>
+  <div class="post-body">
     {{ .Content }}
-    <a href="/"> << Home</a>
-  </main>
+  </div>
+
+  <a class="back-home" href="{{ "/" | relURL }}"><span aria-hidden="true">←</span> Back to home</a>
 
   <footer class="article-footer">
-    {{ if .Params.date }}<p class="date">Created: {{ .Date.Format "2 Jan 2006" }}</p>{{ end }}
+    {{ if .Params.date }}<p class="date">Created: <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></p>{{ end }}
   </footer>
 </div>
+</article>
+</main>
 
 {{ partial "footer.html" . }}

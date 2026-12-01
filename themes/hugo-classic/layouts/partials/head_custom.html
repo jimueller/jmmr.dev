@@ -2,17 +2,16 @@
   {{ $title := lower .Title }}
   {{ $section := lower .Section }}
   <a class="home {{ if .IsHome }}current{{ end }}" href="{{ "/" | relURL }}"
-    >~/{{ lower .Site.Title }}</a
+    {{ if .IsHome }}aria-current="page"{{ end }}><span aria-hidden="true">~/</span>{{ lower .Site.Title }}</a
   >
 
   <nav>
     <ul>
       {{ range .Site.Menus.main }}
         {{ $name := lower .Name }}
-        <li
-          class="{{ if eq $name $title }}current{{ else if eq $section $name }}current{{ else if eq $title (pluralize $name) }}current{{ end }}"
-        >
-          <a href="{{ .URL }}">~/{{ lower .Name }}</a>
+        {{ $current := or (eq $name $title) (eq $section $name) (eq $title (pluralize $name)) }}
+        <li{{ if $current }} class="current"{{ end }}>
+          <a href="{{ .URL }}"{{ if $current }} aria-current="{{ if eq $.RelPermalink .URL }}page{{ else }}true{{ end }}"{{ end }}><span aria-hidden="true">~/</span>{{ lower .Name }}</a>
         </li>
       {{ end }}
     </ul>
@@ -20,6 +19,6 @@
 
   {{ range .Site.Menus.feed }}
     {{ $name := lower .Name }}
-    <a class="feed" href="{{ .URL }}">~/{{ lower .Name }}</a>
+    <a class="feed" href="{{ .URL }}"><span aria-hidden="true">~/</span>{{ lower .Name }}</a>
   {{ end }}
 </header>
