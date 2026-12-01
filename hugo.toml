@@ -17,6 +17,9 @@ ignoreFiles = ["\\.Rmd$", "_files$", "_cache$"]
         style = "vs"
         tabWidth = 2
 
+[permalinks.page]
+    posts = "/posts/:year/:month/:day/:slug/"
+
 [[menu.main]]
     name = "Categories"
     url = "/categories/"

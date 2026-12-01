@@ -9,6 +9,8 @@ tags:
   - letsencrypt
   - lighttpd
 slug: acmesh
+aliases:
+  - /posts/acmesh/
 ---
 
 After a FreeBSD upgrade seemed to break my Certbot certificate renewal process, I decided to switch to use [acme.sh](https://acme.sh/) instead. The process was pretty straightfoward and I like the idea of just using a basic shell script to manage certificates.

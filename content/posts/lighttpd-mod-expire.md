@@ -8,6 +8,8 @@ tags:
   - lighttpd
   - cachcontrol
 slug: lighttpd-mod-expire
+aliases:
+  - /posts/lighttpd-mod-expire/
 ---
 
 Using mod_expire is pretty easy to set the Expire and Cache-Control response headers. For this site, I'm mainly concerned about caching any CSS or JavaScript, if I use any at all. While the [mod_expire documentation](https://redmine.lighttpd.net/projects/lighttpd/wiki/docs_modexpire) is pretty easy to follow in this case, I'm going through the steps I did, more just to remind myself.

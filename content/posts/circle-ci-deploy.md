@@ -7,6 +7,8 @@ categories:
 tags:
   - circleci
 slug: circle-ci-deploy
+aliases:
+  - /posts/circle-ci-deploy/
 ---
 
 I had already had another site using Circle CI to build and deploy a Hugo site from source on GitHub. I looked at Github Actions but it was a tad confusing so I figured I get the build and deploy going with something I knew. The only difference I really wanted to make was to use rsync instead of lftp. The other site only had FTP or FTPS as an option, so I used lftp to publish the site via FTPS. However, just able everything else in my CircleCI config would do.

@@ -7,6 +7,8 @@ tags:
  - digitalocean
  - freebsd
 slug: digital-ocean-freebsd-recovery
+aliases:
+  - /posts/digital-ocean-freebsd-recovery/
 ---
 
 I was recently configuring FreeBSD to send mail destined for `root` to my external email 

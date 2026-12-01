@@ -11,6 +11,8 @@ tags:
   - lighttpd
 slug: small-blog-hosting
 draft: false
+aliases:
+  - /posts/small-blog-hosting/
 ---
 
 Always inspired by a post on [tumbledry.org about efficient performance from a small machine](https://tumbledry.org/2011/08/31/9_million_hits_day_with_120) I decided to begin this site mostly as a way to play around with optimizing for performance and security. Additionally, while I use Linux (Fedora and Ubuntu) everyday I've always been interested in using true unix systems. I've used FreeBSD on VMs a few times, but I decided to try hosting a blog with it. Mainly to learn about the differences and similarites between a BSD and linux.

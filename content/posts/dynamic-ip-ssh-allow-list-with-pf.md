@@ -10,6 +10,8 @@ tags:
   - pf
 slug: dynamic-ip-ssh-allow-list-with-pf
 draft: false
+aliases:
+  - /posts/dynamic-ip-ssh-allow-list-with-pf/
 ---
 
 This site is hosted on a Vultr OpenBSD VM and I SSH into it to perform maintenance. As with anything running on the Internet, it's going to get a lot of traffic trying to get in, especially SSH. Even though I have implemented properly hardened SSH settings (no root, no passwords, etc) I really wanted to go a step further and only allow SSH from my home connection.

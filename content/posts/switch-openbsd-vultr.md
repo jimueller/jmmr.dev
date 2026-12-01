@@ -7,6 +7,8 @@ tags:
  - openbsd
  - vultr
 slug: switching-to-openbsd-and-vultr
+aliases:
+  - /posts/switching-to-openbsd-and-vultr/
 ---
 
 Digital Ocean stopped supporting FreeBSD in 2022, and although my droplet would continue to work, it was more challenging to

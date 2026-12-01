@@ -10,6 +10,8 @@ tags:
   - postgres
   - freebsd
 slug: miniflux-on-freebsd
+aliases:
+  - /posts/miniflux-on-freebsd/
 ---
 
 I don't use RSS readers much these days, not since Google killed Reader. However, I missed having a way to subscribe to blogs and be able to keep tabs on what's going on. Somewhere I came across [miniflux](https://miniflux.app) and I liked it's style and minimal and responsive design.

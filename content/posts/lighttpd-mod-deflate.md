@@ -8,6 +8,8 @@ tags:
  - lighttpd
 slug: lighttpd-mod-deflate
 draft: false
+aliases:
+  - /posts/lighttpd-mod-deflate/
 ---
 
 Configuring mod_deflate for lighttpd was pretty simple overall, the main challenge was clearing the compressed file cache after a build.
