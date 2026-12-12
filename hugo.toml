@@ -33,9 +33,13 @@ ignoreFiles = ["\\.Rmd$", "_files$", "_cache$"]
     url = "/notes/"
     weight = 3
 [[menu.main]]
+    name = "Recipes"
+    url = "/recipes/"
+    weight = 4
+[[menu.main]]
     name = "Uses"
     url = "/uses/"
-    weight = 4
+    weight = 5
 [[menu.feed]]
     name = "Subscribe"
     url = "/index.xml"

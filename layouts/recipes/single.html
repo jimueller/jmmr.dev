@@ -1,0 +1,57 @@
+{{ partial "header.html" . }}
+{{- /* Recipe pages: structured front matter under `recipe:` drives the meta block and schema.org JSON-LD. */ -}}
+{{ with .Params.recipe }}
+{{ $recipe := dict
+  "@context" "https://schema.org"
+  "@type" "Recipe"
+  "name" $.Title
+  "description" $.Description
+  "author" (dict "@type" "Person" "name" "jmmr")
+  "datePublished" ($.Date.Format "2006-01-02")
+  "recipeYield" (printf "%d servings" (.servings | default 1))
+  "prepTime" (printf "PT%dM" (.prep_minutes | default 0))
+  "cookTime" (printf "PT%dM" (.cook_minutes | default 0))
+  "totalTime" (printf "PT%dM" (add (.prep_minutes | default 0) (.cook_minutes | default 0)))
+  "recipeIngredient" .ingredients
+}}
+<script type="application/ld+json">{{ $recipe | jsonify (dict "indent" "  ") | safeJS }}</script>
+{{ end }}
+
+<main id="main">
+<article class="recipe">
+<div class="article-meta">
+  <h1><span class="title">{{ .Title | markdownify }}</span></h1>
+  {{ with .Description }}<p class="description">{{ . }}</p>{{ end }}
+</div>
+
+<div class="content-wrapper">
+  {{ with .Params.recipe }}
+  <dl class="recipe-meta">
+    {{ with .servings }}<div><dt>Servings</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{ with .prep_minutes }}<div><dt>Prep</dt><dd>{{ . }} min</dd></div>{{ end }}
+    {{ with .cook_minutes }}<div><dt>Cook</dt><dd>{{ . }} min</dd></div>{{ end }}
+    {{ with and .prep_minutes .cook_minutes }}<div><dt>Total</dt><dd>{{ add $.Params.recipe.prep_minutes $.Params.recipe.cook_minutes }} min</dd></div>{{ end }}
+  </dl>
+
+  {{ with .ingredients }}
+  <h2>Ingredients</h2>
+  <ul class="ingredients">
+    {{ range . }}{{ with . }}<li>{{ . }}</li>{{ end }}{{ end }}
+  </ul>
+  {{ end }}
+  {{ end }}
+
+  <div class="post-body">
+    {{ .Content }}
+  </div>
+
+  <a class="back-home" href="{{ "/recipes/" | relURL }}"><span aria-hidden="true">←</span> All recipes</a>
+
+  <footer class="article-footer">
+    {{ if .Date }}<p class="date">Created: <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></p>{{ end }}
+  </footer>
+</div>
+</article>
+</main>
+
+{{ partial "footer.html" . }}
