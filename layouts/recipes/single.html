@@ -8,12 +8,12 @@
   "description" $.Description
   "author" (dict "@type" "Person" "name" "jmmr")
   "datePublished" ($.Date.Format "2006-01-02")
-  "recipeYield" (printf "%d servings" (.servings | default 1))
-  "prepTime" (printf "PT%dM" (.prep_minutes | default 0))
-  "cookTime" (printf "PT%dM" (.cook_minutes | default 0))
-  "totalTime" (printf "PT%dM" (add (.prep_minutes | default 0) (.cook_minutes | default 0)))
   "recipeIngredient" .ingredients
 }}
+{{- with .servings }}{{ $recipe = merge $recipe (dict "recipeYield" (printf "%d servings" .)) }}{{ end -}}
+{{- with .prep_minutes }}{{ $recipe = merge $recipe (dict "prepTime" (printf "PT%dM" .)) }}{{ end -}}
+{{- with .cook_minutes }}{{ $recipe = merge $recipe (dict "cookTime" (printf "PT%dM" .)) }}{{ end -}}
+{{- with and .prep_minutes .cook_minutes }}{{ $recipe = merge $recipe (dict "totalTime" (printf "PT%dM" (add $.Params.recipe.prep_minutes $.Params.recipe.cook_minutes))) }}{{ end -}}
 <script type="application/ld+json">{{ $recipe | jsonify (dict "indent" "  ") | safeJS }}</script>
 {{ end }}
 
