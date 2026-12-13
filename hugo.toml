@@ -1,6 +1,6 @@
 baseURL = "https://jmmr.dev/"
 locale = "en-US"
-title = "jmmr | software dev log"
+title = "/jmmr"
 theme = "hugo-classic"
 ignoreFiles = ["\\.Rmd$", "_files$", "_cache$"]
 
