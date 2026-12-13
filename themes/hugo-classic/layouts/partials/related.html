@@ -1,0 +1,12 @@
+{{- /* Up to three related posts/notes, ranked by shared tags and categories (see [related] in hugo.toml). */ -}}
+{{- $related := where (site.RegularPages.Related .) "Section" "in" (slice "posts" "notes") | first 3 -}}
+{{- with $related }}
+<aside class="related">
+  <h2>Related</h2>
+  <ul>
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a></li>
+    {{- end }}
+  </ul>
+</aside>
+{{- end }}

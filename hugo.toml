@@ -18,6 +18,18 @@ ignoreFiles = ["\\.Rmd$", "_files$", "_cache$"]
         style = "vs"
         tabWidth = 2
 
+# Related content: any shared tag or category counts, and older and newer pages are both eligible.
+[related]
+    includeNewer = true
+    threshold = 50
+    toLower = false
+    [[related.indices]]
+        name = "tags"
+        weight = 100
+    [[related.indices]]
+        name = "categories"
+        weight = 50
+
 [permalinks.page]
     posts = "/posts/:year/:month/:day/:slug/"
 

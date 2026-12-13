@@ -18,6 +18,8 @@
   {{ end }}
   {{ .Content }}
 
+  {{ partial "related.html" . }}
+
   <footer>
     <a href="{{ "/" | relURL }}"><span aria-hidden="true">←</span> Back to home</a>
     {{ if .Date }}<p>Created: <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></p>{{ end }}
