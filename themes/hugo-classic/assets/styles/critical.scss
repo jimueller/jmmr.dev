@@ -13,6 +13,13 @@ $font-mono: Consolas, Monaco, "Andale Mono", "Lucida Console", monospace;
 // Reading width for everything inside <main>
 $content-width: 42rem;
 
+/* Cross-page fade in browsers that support view transitions; skipped for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 /* Base */
 html {
   /* Explicit light canvas so dark-defaulting browsers don't put #444 text on black. */
