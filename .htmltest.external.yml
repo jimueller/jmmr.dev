@@ -1,5 +1,5 @@
 # Weekly external link check (.github/workflows/links.yml). Same as .htmltest.yml, plus
-# third-party links. Status codes that sites use to turn away bots aren't treated as broken.
+# third-party links.
 DirectoryPath: public
 OutputDir: tmp/.htmltest
 CheckDoctype: true
@@ -10,7 +10,9 @@ CheckImages: true
 CheckScripts: true
 CheckLinks: true
 ExternalTimeout: 20
-IgnoreStatusCodes:
-  - 403
-  - 429
-  - 999
+# The site's own absolute URLs (canonical, Open Graph, feeds) come from baseURL; same-site links
+# are verified against the build by the internal check, so don't hammer the live server with them.
+# Hosts that turn automated requests away (403) are skipped too.
+IgnoreURLs:
+  - ^https://jmmr\.dev/
+  - ^https://daemonforums\.org/
