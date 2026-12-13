@@ -1,0 +1,5 @@
+{{- /* Headings get a permalink anchor. The title is the page <h1>, so only h2+ in content are linked. */ -}}
+<h{{ .Level }} id="{{ .Anchor }}">
+  {{- .Text | safeHTML -}}
+  {{- if ge .Level 2 }} <a class="anchor" href="#{{ .Anchor }}" aria-label="Link to this section">#</a>{{ end -}}
+</h{{ .Level }}>

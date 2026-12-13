@@ -138,6 +138,29 @@ article {
   }
 }
 
+/* Heading permalinks: visible on hover/focus, always reachable by keyboard. */
+.anchor {
+  margin-left: 0.3em;
+  font-weight: normal;
+  text-decoration: none;
+  opacity: 0;
+}
+
+.anchor:focus,
+h2:hover > .anchor,
+h3:hover > .anchor,
+h4:hover > .anchor,
+h5:hover > .anchor,
+h6:hover > .anchor {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .anchor {
+    opacity: 0.4;
+  }
+}
+
 article footer a {
   display: inline-block;
   margin-top: 1em;
@@ -368,7 +391,8 @@ body > footer {
     word-break: break-all;
   }
 
-  article footer a {
+  article footer a,
+  .anchor {
     display: none;
   }
 }
