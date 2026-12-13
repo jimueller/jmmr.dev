@@ -1,0 +1,4 @@
+Contact: https://bsky.app/profile/jmmr.dev
+Expires: 2027-12-13T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://jmmr.dev/.well-known/security.txt
