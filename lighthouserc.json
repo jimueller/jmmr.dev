@@ -1,0 +1,26 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "python3 -m http.server 9009 --bind 127.0.0.1 -d ${LH_DIR:-public}",
+      "startServerReadyPattern": "Serving HTTP",
+      "url": [
+        "http://localhost:9009/",
+        "http://localhost:9009/posts/2022/10/15/acmesh/",
+        "http://localhost:9009/recipes/italian-sausage-soup/"
+      ],
+      "numberOfRuns": 3,
+      "settings": {
+        "chromeFlags": "--no-sandbox --headless=new",
+        "skipAudits": ["is-on-https"]
+      }
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["error", { "minScore": 0.9 }],
+        "categories:accessibility": ["error", { "minScore": 0.95 }],
+        "categories:best-practices": ["error", { "minScore": 0.9 }],
+        "categories:seo": ["error", { "minScore": 0.95 }]
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+name: Lighthouse CI
+
+# Scores a handful of representative pages against the thresholds in lighthouserc.json.
+# Separate from the deploy workflow so a slow or noisy run can never block a deploy.
+on:
+  push:
+    branches:
+      - master
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lighthouse
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  lighthouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      HUGO_VERSION: 0.172.2
+      DART_SASS_VERSION: 1.108.2
+      LHCI_VERSION: 0.17.0
+    steps:
+      - name: Install Hugo CLI
+        run: |
+          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
+          && sudo dpkg -i ${{ runner.temp }}/hugo.deb
+      - name: Install Dart Sass
+        run: |
+          wget -qO- https://github.com/sass/dart-sass/releases/download/${DART_SASS_VERSION}/dart-sass-${DART_SASS_VERSION}-linux-x64.tar.gz \
+            | tar -xz -C ${{ runner.temp }}
+          echo "${{ runner.temp }}/dart-sass" >> "$GITHUB_PATH"
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          # Full history so Hugo can derive each page's last-modified date from git.
+          fetch-depth: 0
+      - name: Build with Hugo
+        # Served over plain HTTP on localhost, so build for that origin (canonical URLs must match).
+        # Development environment skips the JPEG XL <source> tags, which only exist after the deploy job's encoder step.
+        run: hugo --minify --environment development --baseURL http://localhost:9009/
+      - name: Run Lighthouse CI
+        run: npx --yes @lhci/cli@${LHCI_VERSION} autorun --config=lighthouserc.json
