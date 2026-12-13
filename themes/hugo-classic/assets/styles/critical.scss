@@ -113,7 +113,9 @@ a:hover {
 header.site-header {
   display: flex;
   flex-flow: row wrap;
+  align-items: center;
   justify-content: space-between;
+  padding: 0.5em 1em;
   font-size: 1rem;
   background: #0b63ce;
   border-bottom: 1px solid #084a9a;
@@ -123,23 +125,43 @@ header.site-header {
     flex: 1 1 0;
   }
 
+  .home {
+    text-align: left;
+  }
+
   .feed {
     text-align: right;
   }
 }
 
 nav {
-  flex: 1 2 auto;
+  flex: 2 1 auto;
   ul {
     display: flex;
-    justify-content: start;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: 0.5em;
     margin: 0;
     padding: 0;
     list-style: none;
   }
+}
 
-  li {
-    margin-right: 0.5em;
+/* Mobile: title left and subscribe right on the first row, links centered on their own row. */
+@media (max-width: 600px) {
+  header.site-header {
+    .home {
+      order: 1;
+    }
+
+    .feed {
+      order: 2;
+    }
+  }
+
+  nav {
+    order: 3;
+    flex: 1 0 100%;
   }
 }
 
