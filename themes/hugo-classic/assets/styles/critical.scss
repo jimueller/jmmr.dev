@@ -1,115 +1,117 @@
-/*
- * Colorscheme : http://colorschemedesigner.com/csd-3.5/#3.61Tuu--cOcO
- */
+// Colors
+$link: #0b63ce;
+$link-dark: #084a9a;
+$surface: #eee;
+$tag: #0cffa9;
 
+/* Base */
 html {
   /* Explicit light canvas so dark-defaulting browsers don't put #444 text on black. */
   color-scheme: light;
   background: #fff;
-  font-family: Helvetica Neue, Helvetica, Arial, sans-serif, "Apple Color Emoji",
-    "Segoe UI Emoji", "Segoe UI Symbol";
-}
-
-code {
-  font-family: Consolas, Monaco, "Andale Mono", "Lucida Console", monospace;
-  font-size: 85%;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 body {
   max-width: 900px;
   margin: auto;
   color: #444;
-  /* line-height: 1em; */
-}
-
-/* Table of Contents, if wanted
-
-Add to yaml:
-
-output:
-  blogdown::html_page:
-    toc: true
-
-    */
-
-#TableOfContents,
-#TOC {
-  border: 1px solid #eee;
-  border-radius: 5px;
-}
-
-/* Header and Footer */
-.menu li {
-  display: inline-block;
-}
-.article-meta,
-.menu a {
-  text-decoration: none;
-  background: #0b63ce;
-  color: #fff;
-  padding: 5px;
-  /* border-radius: 5px; */
-  border-style: dotted;
-  border-width: 1px;
-  margin-bottom: 20px;
-}
-
-.article-meta a {
-  color: #fff;
-  text-decoration: underline;
-}
-
-.article-meta .terms {
-  font-size: 0.9em;
-  font-weight: bold;
-  color: #fff;
-}
-
-.article-meta .terms > a {
-  display: inline-block;
-  font-weight: normal;
-  background: #0cffa9;
-  color: #333;
-  font-size: 0.95rem;
-  padding: 0.2em 0.5em;
-  margin: 0.15em 0.1em;
-  border-radius: 3px;
-  text-decoration: none;
-}
-
-.article-meta .terms > a:hover {
-  text-decoration: underline;
-}
-
-.menu,
-.article-meta,
-footer {
-  text-align: center;
-}
-.title {
-  font-size: 1.1em;
-}
-footer a {
-  text-decoration: none;
-}
-
-.pull-left {
-  float: left;
-}
-.pull-right {
-  float: right;
 }
 
 a {
-  color: #0b63ce;
+  color: $link;
   text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
-a:hover {
-  text-decoration: underline;
+code {
+  font-family: Consolas, Monaco, "Andale Mono", "Lucida Console", monospace;
+  font-size: 85%;
+  background: $surface;
 }
 
-/* Adjust background at your leisure! */
+pre {
+  border: 1px solid #ccc;
+  box-shadow: 3px 3px 3px #ddd;
+  background: $surface;
+  padding: 1em;
+  overflow-x: auto;
+
+  code {
+    background: none;
+  }
+}
+
+img,
+iframe,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  display: block;
+}
+
+ul {
+  padding-left: 1em;
+  list-style: square;
+}
+
+blockquote {
+  background: #f9f9f9;
+  border-left: 5px solid #ccc;
+  padding: 3px 1em;
+}
+
+table {
+  margin: auto;
+  border-top: 1px solid #666;
+  border-bottom: 1px solid #666;
+
+  thead th {
+    border-bottom: 1px solid #ddd;
+  }
+
+  tbody tr:nth-child(even) {
+    background: $surface;
+  }
+}
+
+th,
+td {
+  padding: 5px;
+}
+
+#TableOfContents {
+  border: 1px solid $surface;
+  border-radius: 5px;
+}
+
+/* Layout */
+.content-wrapper {
+  padding: 0 12px;
+}
+
+.post-body {
+  max-width: 70ch;
+  hyphens: auto;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.5;
+  font-size: 1.1em;
+
+  /* Links in prose need more than color to stand out from body text. */
+  a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+/* Site header */
 header.site-header {
   display: flex;
   flex-flow: row wrap;
@@ -117,8 +119,8 @@ header.site-header {
   justify-content: space-between;
   padding: 0.5em 1em;
   font-size: 1rem;
-  background: #0b63ce;
-  border-bottom: 1px solid #084a9a;
+  background: $link;
+  border-bottom: 1px solid $link-dark;
 
   .home,
   .feed {
@@ -132,10 +134,27 @@ header.site-header {
   .feed {
     text-align: right;
   }
+
+  /* Mobile: title left and subscribe right on the first row, links centered on their own row. */
+  @media (max-width: 600px) {
+    .home {
+      order: 1;
+    }
+
+    .feed {
+      order: 2;
+    }
+
+    nav {
+      order: 3;
+      flex: 1 0 100%;
+    }
+  }
 }
 
 nav {
   flex: 2 1 auto;
+
   ul {
     display: flex;
     flex-flow: row wrap;
@@ -144,24 +163,6 @@ nav {
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-}
-
-/* Mobile: title left and subscribe right on the first row, links centered on their own row. */
-@media (max-width: 600px) {
-  header.site-header {
-    .home {
-      order: 1;
-    }
-
-    .feed {
-      order: 2;
-    }
-  }
-
-  nav {
-    order: 3;
-    flex: 1 0 100%;
   }
 }
 
@@ -178,46 +179,58 @@ header .current {
   font-weight: bold;
 }
 
-/* Code Boxes */
-pre {
-  border: 1px solid #ccc;
-  box-shadow: 3px 3px 3px #ddd;
-  background: #eee;
-  padding: 1em;
-  overflow-x: auto;
-}
-code {
-  background: #eee;
-}
-pre code {
-  background: none;
-}
+/* Article header: title and tags */
+.article-meta {
+  text-align: center;
+  text-decoration: none;
+  background: $link;
+  color: #fff;
+  padding: 5px;
+  border: 1px dotted;
+  margin-bottom: 20px;
 
-/* Images, tables, misc. */
-img,
-iframe,
-video {
-  max-width: 100%;
-  height: auto;
-}
-main {
-  display: block;
-}
-
-.post-body {
-  hyphens: auto;
-  margin-left: auto;
-  margin-right: auto;
-  line-height: 1.5;
-  font-size: 1.1em;
-
-  /* Links in prose need more than color to stand out from body text. */
   a {
+    color: #fff;
     text-decoration: underline;
-    text-underline-offset: 2px;
+  }
+
+  .terms {
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #fff;
+
+    > a {
+      display: inline-block;
+      font-weight: normal;
+      background: $tag;
+      color: #333;
+      font-size: 0.95rem;
+      padding: 0.2em 0.5em;
+      margin: 0.15em 0.1em;
+      border-radius: 3px;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
   }
 }
 
+.title {
+  font-size: 1.1em;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+
+  a {
+    text-decoration: none;
+  }
+}
+
+/* Utilities */
 /* Visually hidden until focused. */
 .skip-link {
   position: absolute;
@@ -226,7 +239,7 @@ main {
   z-index: 100;
   padding: 0.5em 1em;
   background: #fff;
-  color: #0b63ce;
+  color: $link;
   font-weight: bold;
 
   &:focus {
@@ -238,42 +251,4 @@ main {
 .back-home {
   display: inline-block;
   margin-top: 1em;
-}
-
-blockquote {
-  background: #f9f9f9;
-  border-left: 5px solid #ccc;
-  padding: 3px 1em 3px;
-}
-
-table {
-  margin: auto;
-  border-top: 1px solid #666;
-  border-bottom: 1px solid #666;
-}
-table thead th {
-  border-bottom: 1px solid #ddd;
-}
-th,
-td {
-  padding: 5px;
-}
-tr:nth-child(even) {
-  background: #eee;
-}
-
-.content-wrapper {
-  padding: 0px 12px 0px 12px;
-}
-
-ul {
-  padding-left: 1em;
-  list-style: square;
-}
-
-#main-image {
-  min-width: 40px;
-  float: right;
-  padding: 10px;
-  display: block;
 }
