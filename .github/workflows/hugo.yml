@@ -34,6 +34,7 @@ jobs:
       DART_SASS_VERSION: 1.108.2
       LIBJXL_VERSION: 0.11.1
       HTMLTEST_VERSION: 0.17.0
+      HTML_VALIDATE_VERSION: 11.29.0
     steps:
       - name: Install Hugo CLI
         run: |
@@ -63,6 +64,9 @@ jobs:
       - name: Encode progressive JPEG XL images
         run: scripts/encode-jxl.sh public
 
+      - name: Validate HTML
+        # Rules live in .htmlvalidate.json. Fails the deploy on invalid markup.
+        run: npx --yes html-validate@${HTML_VALIDATE_VERSION} "public/**/*.html"
       - name: Install htmltest
         run: |
           base=https://github.com/wjdp/htmltest/releases/download/v${HTMLTEST_VERSION}
