@@ -4,6 +4,9 @@ $link-dark: #084a9a;
 $surface: #eee;
 $tag: #0cffa9;
 
+// Reading width shared by posts, recipes and list pages
+$content-width: 42rem;
+
 /* Base */
 html {
   /* Explicit light canvas so dark-defaulting browsers don't put #444 text on black. */
@@ -93,11 +96,12 @@ td {
 
 /* Layout */
 .content-wrapper {
+  max-width: $content-width;
+  margin: 0 auto;
   padding: 0 12px;
 }
 
 .post-body {
-  max-width: 70ch;
   hyphens: auto;
   margin-left: auto;
   margin-right: auto;
