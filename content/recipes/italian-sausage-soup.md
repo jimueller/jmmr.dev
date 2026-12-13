@@ -13,15 +13,15 @@ recipe:
     - "2 lbs mild Italian sausage"
     - "1/2 yellow onion, diced"
     - "4–5 cloves garlic, minced"
-    - "2 cans petite diced tomatoes"
+    - "28 oz canned diced tomatoes"
     - "8 cups chicken broth"
-    - "16 oz ditalini pasta"
+    - "16 oz cavatapi pasta (or whatever you want)"
     - "1/2 cup heavy cream"
     - "1/2 cup grated Parmesan cheese"
-    - "1 block garlic & herb Boursin cheese"
+    - "1 package garlic & herb Boursin cheese"
 ---
 
-## Seasonings (to taste)
+## Seasonings ~1/2 - 1 TBSP each  (easy on the salt)
 
 - Italian seasoning
 - Red pepper flakes
