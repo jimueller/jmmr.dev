@@ -1,0 +1,14 @@
+# Checked against the built site (public/) in CI before deploy. Only same-site links,
+# images and anchors are checked here so a flaky third-party host can't block a deploy;
+# external links are checked on a schedule (see .github/workflows/links.yml).
+DirectoryPath: public
+CheckDoctype: true
+CheckExternal: false
+CheckInternalHash: true
+CheckMailto: true
+CheckImages: true
+CheckScripts: true
+CheckLinks: true
+EnforceHTTPS: false
+IgnoreAltMissing: false
+OutputDir: tmp/.htmltest

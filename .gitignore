@@ -336,3 +336,6 @@ fabric.properties
 .idea/**/azureSettings.xml
 
 # End of https://www.toptal.com/developers/gitignore/api/hugo,macos,linux,visualstudiocode,webstorm,node
+
+# htmltest output
+/tmp/

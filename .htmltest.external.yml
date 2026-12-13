@@ -1,0 +1,16 @@
+# Weekly external link check (.github/workflows/links.yml). Same as .htmltest.yml, plus
+# third-party links. Status codes that sites use to turn away bots aren't treated as broken.
+DirectoryPath: public
+OutputDir: tmp/.htmltest
+CheckDoctype: true
+CheckExternal: true
+CheckInternalHash: true
+CheckMailto: true
+CheckImages: true
+CheckScripts: true
+CheckLinks: true
+ExternalTimeout: 20
+IgnoreStatusCodes:
+  - 403
+  - 429
+  - 999
