@@ -2,7 +2,7 @@
   {{ $title := lower .Title }}
   {{ $section := lower .Section }}
   <a class="home {{ if .IsHome }}current{{ end }}" href="{{ "/" | relURL }}"
-    {{ if .IsHome }}aria-current="page"{{ end }}><span aria-hidden="true">~/</span>{{ lower .Site.Title }}</a
+    {{ if .IsHome }}aria-current="page"{{ end }}>{{ lower .Site.Title }}</a
   >
 
   <nav>
