@@ -41,9 +41,21 @@ ignoreFiles = ["\\.Rmd$", "_files$", "_cache$"]
     url = "/uses/"
     weight = 5
 [[menu.feed]]
-    name = "Subscribe"
-    url = "/index.xml"
+    name = "Bluesky"
+    url = "https://bsky.app/profile/jmmr.dev"
 
 [params]
     description = "Notes on Software Development, Home Lab Networking, and Dev Ops"
-    footer = "[GitHub](https://github.com/jimueller)|[Stats](https://jmmr-dev.goatcounter.com/)"
+    footer = "[GitHub](https://github.com/jimueller)|[Stats](https://jmmr-dev.goatcounter.com/)|[RSS](/index.xml)|[Atom](/atom.xml)"
+
+[mediaTypes."application/atom+xml"]
+    suffixes = ["xml"]
+
+[outputFormats.Atom]
+    mediaType = "application/atom+xml"
+    baseName = "atom"
+    isPlainText = false
+    rel = "alternate"
+
+[outputs]
+    home = ["HTML", "RSS", "Atom"]
