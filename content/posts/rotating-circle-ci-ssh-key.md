@@ -1,5 +1,5 @@
 ---
-title: "Rotating Circle CI SSH Key"
+title: "Rotating CircleCI SSH Key"
 date: 2023-01-14T13:32:53-06:00
 categories:
  - admin 

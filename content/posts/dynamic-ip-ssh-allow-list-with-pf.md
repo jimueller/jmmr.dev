@@ -1,5 +1,5 @@
 ---
-title: "Dynamic Ip SSH Allow List With PF"
+title: "Dynamic IP SSH Allow List With PF"
 date: 2024-05-04T17:52:02-05:00
 categories:
   - admin

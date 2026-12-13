@@ -1,5 +1,5 @@
 ---
-title: "react-query"
+title: "React Query"
 date: 2022-07-09T14:09:28-05:00
 categories:
  - javascript 
