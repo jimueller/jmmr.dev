@@ -7,7 +7,7 @@
 
   {{ .Content }}
 
-  <ul>
+  <ul class="entry-list">
      {{ $pages := .Pages }}
      {{ if .IsHome }}{{ $pages = .Site.RegularPages }}{{ end }}
      {{ range (where $pages "Section" "!=" "") }}

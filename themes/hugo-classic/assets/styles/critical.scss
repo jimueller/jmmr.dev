@@ -4,6 +4,12 @@ $link-dark: #084a9a;
 $surface: #eee;
 $tag: #0cffa9;
 
+// Fonts
+$font-meta: Verdana, Geneva, Tahoma, sans-serif;
+$font-body: Georgia, "Times New Roman", Times, serif;
+$font-heading: Arial, Helvetica, "Helvetica Neue", sans-serif;
+$font-mono: Consolas, Monaco, "Andale Mono", "Lucida Console", monospace;
+
 // Reading width for everything inside <main>
 $content-width: 42rem;
 
@@ -12,7 +18,16 @@ html {
   /* Explicit light canvas so dark-defaulting browsers don't put #444 text on black. */
   color-scheme: light;
   background: #fff;
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: $font-body;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-heading;
 }
 
 body {
@@ -31,12 +46,13 @@ a {
 }
 
 code {
-  font-family: Consolas, Monaco, "Andale Mono", "Lucida Console", monospace;
+  font-family: $font-mono;
   font-size: 85%;
   background: $surface;
 }
 
 pre {
+  font-family: $font-mono;
   border: 1px solid #ccc;
   box-shadow: 3px 3px 3px #ddd;
   background: $surface;
@@ -65,6 +81,11 @@ main {
 ul {
   padding-left: 1em;
   list-style: square;
+}
+
+/* List pages: entries and term indexes */
+.entry-list {
+  font-family: $font-meta;
 }
 
 blockquote {
@@ -122,6 +143,7 @@ header.site-header {
   align-items: center;
   justify-content: space-between;
   padding: 0.5em 1em;
+  font-family: $font-meta;
   font-size: 1rem;
   background: $link;
   border-bottom: 1px solid $link-dark;
@@ -203,6 +225,7 @@ nav {
   }
 
   .terms {
+    font-family: $font-meta;
     font-size: 0.9em;
     font-weight: bold;
     color: #fff;
@@ -228,6 +251,7 @@ nav {
 
 /* Site footer */
 body > footer {
+  font-family: $font-meta;
   text-align: center;
 
   a {
