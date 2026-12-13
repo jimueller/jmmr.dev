@@ -26,10 +26,10 @@
 <article>
   {{ with .Params.recipe }}
   <dl>
-    {{ with .servings }}<div><dt>Servings</dt><dd>{{ . }}</dd></div>{{ end }}
-    {{ with .prep_minutes }}<div><dt>Prep</dt><dd>{{ . }} min</dd></div>{{ end }}
-    {{ with .cook_minutes }}<div><dt>Cook</dt><dd>{{ . }} min</dd></div>{{ end }}
-    {{ with and .prep_minutes .cook_minutes }}<div><dt>Total</dt><dd>{{ add $.Params.recipe.prep_minutes $.Params.recipe.cook_minutes }} min</dd></div>{{ end }}
+    {{ with .servings }}<dt>Servings</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .prep_minutes }}<dt>Prep</dt><dd>{{ . }} min</dd>{{ end }}
+    {{ with .cook_minutes }}<dt>Cook</dt><dd>{{ . }} min</dd>{{ end }}
+    {{ with and .prep_minutes .cook_minutes }}<dt>Total</dt><dd>{{ add $.Params.recipe.prep_minutes $.Params.recipe.cook_minutes }} min</dd>{{ end }}
   </dl>
 
   {{ with .ingredients }}
