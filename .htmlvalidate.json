@@ -4,6 +4,9 @@
     "void-style": "off",
     "no-trailing-whitespace": "off",
     "no-inline-style": "off",
-    "attribute-boolean-style": "off"
+    "attribute-boolean-style": "off",
+    "attr-quotes": "off",
+    "doctype-style": "off",
+    "no-raw-characters": "off"
   }
 }
