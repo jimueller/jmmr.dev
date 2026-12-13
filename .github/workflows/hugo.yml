@@ -51,6 +51,9 @@ jobs:
           echo "${{ runner.temp }}/libjxl/tools" >> "$GITHUB_PATH"
       - name: Checkout
         uses: actions/checkout@v7.0.1
+        with:
+          # Full history so Hugo can derive each page's last-modified date from git.
+          fetch-depth: 0
       - name: Build with Hugo
         env:
           HUGO_ENVIRONMENT: production

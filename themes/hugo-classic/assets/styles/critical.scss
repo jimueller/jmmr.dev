@@ -224,6 +224,12 @@ nav {
     text-decoration: underline;
   }
 
+  .byline {
+    margin: 0.25em 0;
+    font-family: $font-meta;
+    font-size: 0.9em;
+  }
+
   .terms {
     font-family: $font-meta;
     font-size: 0.9em;

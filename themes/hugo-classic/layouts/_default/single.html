@@ -3,7 +3,7 @@
 <article>
   <header class="article-meta">
     <h1>{{ .Title | markdownify }}</h1>
-  
+    <p class="byline">{{ .ReadingTime }} min read</p>
     <p class="terms">
       {{ range $i := (slice "categories" "tags") }}
       {{ with ($.Param $i) }}
@@ -21,6 +21,7 @@
   <footer>
     <a href="{{ "/" | relURL }}"><span aria-hidden="true">←</span> Back to home</a>
     {{ if .Date }}<p>Created: <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></p>{{ end }}
+    {{ if and .Date (ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02")) }}<p>Updated: <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2 Jan 2006" }}</time></p>{{ end }}
   </footer>
 </article>
 </main>
