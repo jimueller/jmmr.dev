@@ -16,6 +16,11 @@
   {{- if ne .Kind "404" }}
   <link rel="canonical" href="{{ .Permalink }}" />
   {{- end }}
+  {{- range site.Home.OutputFormats }}
+  {{- if in (slice "rss" "atom") (lower .Name) }}
+  <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="jmmr.dev ({{ .Name }})" />
+  {{- end }}
+  {{- end }}
   {{ hugo.Generator }}
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
 
