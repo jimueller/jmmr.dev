@@ -141,15 +141,45 @@ article {
   }
 }
 
-/* Copy button on code blocks (added by js/copy-code.js). */
+/* Wide code: grow past the reading column to fit the longest line, centered,
+   capped at the body width (or the viewport on small screens); beyond that
+   the block scrolls. Pure CSS: width is max-content, the offset centers it. */
+article pre,
 .code-block {
   position: relative;
+  left: 50%;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  max-width: min(900px, 100vw - 24px);
+  transform: translateX(-50%);
 }
 
-.copy-code {
+/* js/copy-code.js wraps each pre; the wrapper carries the sizing instead. */
+.code-block > pre {
+  left: auto;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  transform: none;
+}
+
+.code-tools {
   position: absolute;
   top: 0.4em;
   right: 0.4em;
+  display: flex;
+  gap: 0.3em;
+  opacity: 0;
+
+  &:focus-within,
+  &:hover,
+  .code-block:hover > & {
+    opacity: 1;
+  }
+}
+
+.code-button {
   padding: 0.15em 0.6em;
   font-family: $font-meta;
   font-size: 0.75rem;
@@ -158,17 +188,23 @@ article {
   border: 1px solid #ccc;
   border-radius: 3px;
   cursor: pointer;
-  opacity: 0;
 
-  &:focus,
-  &:hover,
-  .code-block:hover > & {
-    opacity: 1;
+  &[aria-pressed="true"] {
+    background: #e6ebf1;
+  }
+
+  &[hidden] {
+    display: none;
   }
 }
 
+pre.is-wrapped {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 @media (hover: none) {
-  .copy-code {
+  .code-tools {
     opacity: 1;
   }
 }
@@ -425,8 +461,16 @@ body > footer {
     word-break: break-all;
   }
 
+  article pre,
+  .code-block {
+    left: 0;
+    width: auto;
+    max-width: none;
+    transform: none;
+  }
+
   article footer a,
-  .copy-code,
+  .code-tools,
   .related,
   .anchor {
     display: none;
