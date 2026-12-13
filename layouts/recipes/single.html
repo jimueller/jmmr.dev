@@ -17,13 +17,13 @@
 <script type="application/ld+json">{{ $recipe | jsonify (dict "indent" "  ") | safeJS }}</script>
 {{ end }}
 
-<header class="article-meta">
-  <h1>{{ .Title | markdownify }}</h1>
-  {{ with .Description }}<p>{{ . }}</p>{{ end }}
-</header>
-
 <main id="main">
 <article>
+  <header class="article-meta">
+    <h1>{{ .Title | markdownify }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+  </header>
+
   {{ with .Params.recipe }}
   <dl>
     {{ with .servings }}<dt>Servings</dt><dd>{{ . }}</dd>{{ end }}

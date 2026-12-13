@@ -1,18 +1,18 @@
 {{ partial "header.html" . }}
-<header class="article-meta">
-  <h1>{{ .Title | markdownify }}</h1>
-
-  <p class="terms">
-    {{ range $i := (slice "categories" "tags") }}
-    {{ with ($.Param $i) }}
-    {{ $i | title }} {{ range $k := . }}<a href="{{ relURL (print "/" $i "/" $k | urlize) }}">{{$k}}</a> {{ end }}
-    {{ end }}
-    {{ end }}
-  </p>
-</header>
-
 <main id="main">
 <article>
+  <header class="article-meta">
+    <h1>{{ .Title | markdownify }}</h1>
+  
+    <p class="terms">
+      {{ range $i := (slice "categories" "tags") }}
+      {{ with ($.Param $i) }}
+      {{ $i | title }} {{ range $k := . }}<a href="{{ relURL (print "/" $i "/" $k | urlize) }}">{{$k}}</a> {{ end }}
+      {{ end }}
+      {{ end }}
+    </p>
+  </header>
+
   {{ if .Params.toc }}
   {{ .TableOfContents }}
   {{ end }}
