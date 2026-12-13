@@ -1,5 +1,5 @@
 ---
-title: "Circle CI Deploy"
+title: "CircleCI Deploy"
 description: "Deploying a static site to Digital Ocean FreeBSD Droplet via FTPS with Circle CI"
 date: 2020-09-06T18:41:22-05:00
 categories:

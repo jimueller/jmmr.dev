@@ -1,5 +1,5 @@
 ---
-title: "uses"
+title: "Uses"
 ---
 
 ## Homelab

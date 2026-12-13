@@ -1,5 +1,5 @@
 ---
-title: "Lighttpd mod_expire"
+title: "lighttpd mod_expire"
 description: "Configuring lighttpd mod_expire for caching static assets for a small web log"
 date: 2020-09-05T18:42:01-05:00
 categories:

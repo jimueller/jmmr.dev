@@ -1,5 +1,5 @@
 ---
-title: "Switching to Openbsd and Vultr"
+title: "Switching to OpenBSD and Vultr"
 date: 2023-05-29T12:26:18-05:00
 categories:
  - hosting
