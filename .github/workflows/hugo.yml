@@ -50,7 +50,7 @@ jobs:
             | tar -xz -C ${{ runner.temp }}/libjxl tools/cjxl
           echo "${{ runner.temp }}/libjxl/tools" >> "$GITHUB_PATH"
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
       - name: Build with Hugo
         env:
           HUGO_ENVIRONMENT: production
