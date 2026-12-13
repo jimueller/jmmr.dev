@@ -16,7 +16,7 @@
   <link rel="canonical" href="{{ .Permalink }}" />
   {{- end }}
   {{- range site.Home.OutputFormats }}
-  {{- if in (slice "rss" "atom") (lower .Name) }}
+  {{- if in (slice "rss" "atom" "jsonfeed") (lower .Name) }}
   <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="jmmr.dev ({{ .Name }})" />
   {{- end }}
   {{- end }}

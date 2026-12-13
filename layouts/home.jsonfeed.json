@@ -1,0 +1,28 @@
+{{- $pages := where site.RegularPages "Section" "posts" -}}
+{{- $limit := site.Config.Services.RSS.Limit -}}
+{{- if ge $limit 1 }}{{ $pages = $pages | first $limit }}{{ end -}}
+{{- $items := slice -}}
+{{- range $pages -}}
+  {{- $content := .Content | replaceRE `(src|href)="/([^/"][^"]*)"` (printf `$1="%s$2"` site.BaseURL) -}}
+  {{- $item := dict
+    "id" .Permalink
+    "url" .Permalink
+    "title" .Title
+    "summary" (.Summary | plainify | htmlUnescape)
+    "content_html" $content
+    "date_published" (.PublishDate.Format "2006-01-02T15:04:05Z07:00")
+    "date_modified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+  -}}
+  {{- with .Params.tags }}{{ $item = merge $item (dict "tags" .) }}{{ end -}}
+  {{- $items = $items | append $item -}}
+{{- end -}}
+{{- $feed := dict
+  "version" "https://jsonfeed.org/version/1.1"
+  "title" site.Title
+  "home_page_url" site.Home.Permalink
+  "feed_url" (printf "%sfeed.json" site.BaseURL)
+  "description" site.Params.description
+  "language" site.Language.Locale
+  "items" $items
+-}}
+{{- $feed | jsonify (dict "indent" "  " "noHTMLEscape" true) -}}
