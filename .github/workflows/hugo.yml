@@ -30,7 +30,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      HUGO_VERSION: 0.170.1
+      HUGO_VERSION: 0.172.2
       DART_SASS_VERSION: 1.108.2
       LIBJXL_VERSION: 0.11.1
     steps:

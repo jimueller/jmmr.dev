@@ -17,8 +17,8 @@
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
 
   {{ $sassOpts := dict "transpiler" "dartsass" "enableSourceMap" hugo.IsServer "outputStyle" "compressed" }}
-  {{ $style := resources.Get "styles/critical.scss" | css.Sass $sassOpts | fingerprint }}
-  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  {{ $style := resources.Get "styles/critical.scss" | css.Sass $sassOpts }}
+  <style>{{ $style.Content | safeCSS }}</style>
 </head>
 
 <body>
