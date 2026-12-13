@@ -26,6 +26,11 @@
   {{ $sassOpts := dict "transpiler" "dartsass" "enableSourceMap" hugo.IsServer "outputStyle" "compressed" }}
   {{ $style := resources.Get "styles/critical.scss" | css.Sass $sassOpts | fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+
+  {{- /* Speculation Rules: prefetch same-site pages on hover/pointerdown (Chromium; ignored elsewhere). Feeds and downloads are skipped. */}}
+  <script type="speculationrules">
+  {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.*"}},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"}]}
+  </script>
 </head>
 
 <body>
