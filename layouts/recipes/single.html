@@ -1,22 +1,4 @@
 {{ partial "header.html" . }}
-{{- /* Recipe pages: structured front matter under `recipe:` drives the meta block and schema.org JSON-LD. */ -}}
-{{ with .Params.recipe }}
-{{ $recipe := dict
-  "@context" "https://schema.org"
-  "@type" "Recipe"
-  "name" $.Title
-  "description" $.Description
-  "author" (dict "@type" "Person" "name" "jmmr")
-  "datePublished" ($.Date.Format "2006-01-02")
-  "recipeIngredient" .ingredients
-}}
-{{- with .servings }}{{ $recipe = merge $recipe (dict "recipeYield" (printf "%d servings" .)) }}{{ end -}}
-{{- with .prep_minutes }}{{ $recipe = merge $recipe (dict "prepTime" (printf "PT%dM" .)) }}{{ end -}}
-{{- with .cook_minutes }}{{ $recipe = merge $recipe (dict "cookTime" (printf "PT%dM" .)) }}{{ end -}}
-{{- with and .prep_minutes .cook_minutes }}{{ $recipe = merge $recipe (dict "totalTime" (printf "PT%dM" (add $.Params.recipe.prep_minutes $.Params.recipe.cook_minutes))) }}{{ end -}}
-<script type="application/ld+json">{{ $recipe | jsonify (dict "indent" "  ") | safeJS }}</script>
-{{ end }}
-
 <main id="main">
 <article>
   <header class="article-meta">

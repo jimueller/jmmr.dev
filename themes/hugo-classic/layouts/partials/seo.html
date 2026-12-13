@@ -1,0 +1,61 @@
+{{- /* Per-page description, Open Graph / Twitter card tags, and JSON-LD. */ -}}
+{{- $desc := .Description | default (cond .IsPage (.Summary | plainify | htmlUnescape | truncate 160) "") | default .Site.Params.Description | chomp -}}
+{{- $desc = replaceRE `\s+` " " $desc -}}
+{{- $title := cond .IsHome .Site.Title (printf "%s | %s" .Title .Site.Title) -}}
+{{- $isArticle := and .IsPage (not .IsHome) (in (slice "posts" "notes") .Section) -}}
+
+{{- /* Share image: `image` front matter (page resource or assets/ path), else the site icon. */ -}}
+{{- $img := "" -}}
+{{- with .Params.image -}}
+  {{- if (urls.Parse .).IsAbs -}}
+    {{- $img = . -}}
+  {{- else -}}
+    {{- with or ($.Resources.Get .) (resources.Get (strings.TrimPrefix "/" .)) -}}{{- $img = .Permalink -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if not $img -}}{{- $img = (resources.Get "images/android-chrome-512x512.png" | fingerprint).Permalink -}}{{- end -}}
+
+<meta name="description" content="{{ $desc }}" />
+<meta property="og:site_name" content="{{ .Site.Title }}" />
+<meta property="og:locale" content="{{ replace .Site.Language.Locale "-" "_" }}" />
+<meta property="og:type" content="{{ cond $isArticle "article" "website" }}" />
+<meta property="og:title" content="{{ cond .IsHome .Site.Title .Title }}" />
+<meta property="og:description" content="{{ $desc }}" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:image" content="{{ $img }}" />
+{{- if $isArticle }}
+{{- with .PublishDate }}
+<meta property="article:published_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}" />
+{{- end }}
+{{- with .Lastmod }}
+<meta property="article:modified_time" content="{{ .Format "2006-01-02T15:04:05Z07:00" }}" />
+{{- end }}
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}" />
+{{- end }}
+{{- end }}
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="{{ cond .IsHome .Site.Title .Title }}" />
+<meta name="twitter:description" content="{{ $desc }}" />
+<meta name="twitter:image" content="{{ $img }}" />
+
+{{- /* JSON-LD */ -}}
+{{- $ld := slice -}}
+{{- if .IsHome -}}
+  {{- $ld = $ld | append (dict "@type" "WebSite" "name" .Site.Title "url" .Site.Home.Permalink "description" .Site.Params.Description "inLanguage" .Site.Language.Locale) -}}
+{{- else if $isArticle -}}
+  {{- $author := dict "@type" "Person" "name" (.Site.Params.author | default .Site.Title) "url" .Site.Home.Permalink -}}
+  {{- $page := dict "@type" "BlogPosting" "headline" .Title "description" $desc "url" .Permalink "mainEntityOfPage" .Permalink "image" $img "author" $author "publisher" $author "inLanguage" .Site.Language.Locale -}}
+  {{- with .PublishDate }}{{ if not .IsZero }}{{ $page = merge $page (dict "datePublished" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}{{ end -}}
+  {{- with .Lastmod }}{{ if not .IsZero }}{{ $page = merge $page (dict "dateModified" (.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}{{ end -}}
+  {{- with .Params.tags }}{{ $page = merge $page (dict "keywords" (delimit . ", ")) }}{{ end -}}
+  {{- $ld = $ld | append $page -}}
+  {{- /* Breadcrumbs: Home > Section > Page */ -}}
+  {{- $items := slice (dict "@type" "ListItem" "position" 1 "name" .Site.Title "item" .Site.Home.Permalink) -}}
+  {{- with .Parent }}{{ if not .IsHome }}{{ $items = $items | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) }}{{ end }}{{ end -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "name" .Title "item" .Permalink) -}}
+  {{- $ld = $ld | append (dict "@type" "BreadcrumbList" "itemListElement" $items) -}}
+{{- end -}}
+{{- range $ld }}
+<script type="application/ld+json">{{ merge (dict "@context" "https://schema.org") . | jsonify (dict "noHTMLEscape" true) | safeJS }}</script>
+{{- end }}

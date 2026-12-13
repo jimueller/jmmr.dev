@@ -45,6 +45,7 @@ ignoreFiles = ["\\.Rmd$", "_files$", "_cache$"]
     url = "https://bsky.app/profile/jmmr.dev"
 
 [params]
+    author = "Jim M"
     description = "Notes on Software Development, Home Lab Networking, and Dev Ops"
     footer = "[GitHub](https://github.com/jimueller)|[Stats](https://jmmr-dev.goatcounter.com/)|[RSS](/index.xml)|[Atom](/atom.xml)"
 
