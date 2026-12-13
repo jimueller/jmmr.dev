@@ -31,6 +31,9 @@
   {{ $sassOpts := dict "transpiler" "dartsass" "enableSourceMap" hugo.IsServer "outputStyle" "compressed" }}
   {{ $style := resources.Get "styles/critical.scss" | css.Sass $sassOpts | fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  {{- /* Own file, not inline: the CSP only allows scripts from 'self'. */}}
+  {{- $copyJS := resources.Get "js/copy-code.js" | minify | fingerprint }}
+  <script src="{{ $copyJS.RelPermalink }}" defer></script>
 
   {{- /* Speculation Rules: prefetch same-site pages on hover/pointerdown (Chromium; ignored elsewhere). Feeds and downloads are skipped. */}}
   <script type="speculationrules">

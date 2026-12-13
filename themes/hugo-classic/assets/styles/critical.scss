@@ -138,6 +138,38 @@ article {
   }
 }
 
+/* Copy button on code blocks (added by js/copy-code.js). */
+.code-block {
+  position: relative;
+}
+
+.copy-code {
+  position: absolute;
+  top: 0.4em;
+  right: 0.4em;
+  padding: 0.15em 0.6em;
+  font-family: $font-meta;
+  font-size: 0.75rem;
+  color: #333;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  cursor: pointer;
+  opacity: 0;
+
+  &:focus,
+  &:hover,
+  .code-block:hover > & {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .copy-code {
+    opacity: 1;
+  }
+}
+
 /* Heading permalinks: visible on hover/focus, always reachable by keyboard. */
 .anchor {
   margin-left: 0.3em;
@@ -392,6 +424,7 @@ body > footer {
   }
 
   article footer a,
+  .copy-code,
   .related,
   .anchor {
     display: none;
