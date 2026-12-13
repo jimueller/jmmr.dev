@@ -6,7 +6,7 @@ categories:
   - hosting
 tags:
   - lighttpd
-  - cachcontrol
+  - cachecontrol
 slug: lighttpd-mod-expire
 aliases:
   - /posts/lighttpd-mod-expire/

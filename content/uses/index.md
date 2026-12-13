@@ -1,5 +1,6 @@
 ---
 title: "Uses"
+lastmod: 2026-12-13T00:51:37-06:00
 ---
 
 ## Homelab

@@ -1,0 +1,14 @@
+{{- /* Posts, notes, recipes and pages, plus the home and section lists. Taxonomy archives are left out as thin duplicate content. The home page gets no lastmod because Hugo would inherit the newest child's date from any section. */ -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {{- range .Data.Pages }}
+  {{- if and (not .Sitemap.Disable) .Permalink (not (in (slice "taxonomy" "term") .Kind)) }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if and (not .IsHome) (not .Lastmod.IsZero) }}
+    <lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</lastmod>
+    {{- end }}
+  </url>
+  {{- end }}
+  {{- end }}
+</urlset>

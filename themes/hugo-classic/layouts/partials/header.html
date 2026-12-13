@@ -13,6 +13,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description"
     content="{{ if .Description }}{{ .Description }}{{ else }}{{ .Site.Params.Description }}{{ end }}" />
+  {{- if ne .Kind "404" }}
+  <link rel="canonical" href="{{ .Permalink }}" />
+  {{- end }}
   {{ hugo.Generator }}
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
 

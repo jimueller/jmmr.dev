@@ -2,7 +2,7 @@
 title: "OpenBSD Static Hosting"
 date: 2023-05-06T13:53:37-05:00
 categories:
- - category
+ - hosting
 tags:
  - lighttpd
  - openbsd
