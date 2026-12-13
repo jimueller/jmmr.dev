@@ -17,16 +17,15 @@
 <script type="application/ld+json">{{ $recipe | jsonify (dict "indent" "  ") | safeJS }}</script>
 {{ end }}
 
-<main id="main">
-<article class="recipe">
-<div class="article-meta">
-  <h1><span class="title">{{ .Title | markdownify }}</span></h1>
-  {{ with .Description }}<p class="description">{{ . }}</p>{{ end }}
-</div>
+<header class="article-meta">
+  <h1>{{ .Title | markdownify }}</h1>
+  {{ with .Description }}<p>{{ . }}</p>{{ end }}
+</header>
 
-<div class="content-wrapper">
+<main id="main">
+<article>
   {{ with .Params.recipe }}
-  <dl class="recipe-meta">
+  <dl>
     {{ with .servings }}<div><dt>Servings</dt><dd>{{ . }}</dd></div>{{ end }}
     {{ with .prep_minutes }}<div><dt>Prep</dt><dd>{{ . }} min</dd></div>{{ end }}
     {{ with .cook_minutes }}<div><dt>Cook</dt><dd>{{ . }} min</dd></div>{{ end }}
@@ -35,22 +34,18 @@
 
   {{ with .ingredients }}
   <h2>Ingredients</h2>
-  <ul class="ingredients">
+  <ul>
     {{ range . }}{{ with . }}<li>{{ . }}</li>{{ end }}{{ end }}
   </ul>
   {{ end }}
   {{ end }}
 
-  <div class="post-body">
-    {{ .Content }}
-  </div>
+  {{ .Content }}
 
-  <a class="back-home" href="{{ "/recipes/" | relURL }}"><span aria-hidden="true">←</span> All recipes</a>
-
-  <footer class="article-footer">
-    {{ if .Date }}<p class="date">Created: <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></p>{{ end }}
+  <footer>
+    <a href="{{ "/recipes/" | relURL }}"><span aria-hidden="true">←</span> All recipes</a>
+    {{ if .Date }}<p>Created: <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></p>{{ end }}
   </footer>
-</div>
 </article>
 </main>
 

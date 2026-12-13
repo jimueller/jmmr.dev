@@ -4,7 +4,7 @@ $link-dark: #084a9a;
 $surface: #eee;
 $tag: #0cffa9;
 
-// Reading width shared by posts, recipes and list pages
+// Reading width for everything inside <main>
 $content-width: 42rem;
 
 /* Base */
@@ -57,6 +57,9 @@ video {
 
 main {
   display: block;
+  max-width: $content-width;
+  margin: 0 auto;
+  padding: 0 12px;
 }
 
 ul {
@@ -94,17 +97,9 @@ td {
   border-radius: 5px;
 }
 
-/* Layout */
-.content-wrapper {
-  max-width: $content-width;
-  margin: 0 auto;
-  padding: 0 12px;
-}
-
-.post-body {
+/* Articles (posts and recipes) */
+article {
   hyphens: auto;
-  margin-left: auto;
-  margin-right: auto;
   line-height: 1.5;
   font-size: 1.1em;
 
@@ -113,6 +108,11 @@ td {
     text-decoration: underline;
     text-underline-offset: 2px;
   }
+}
+
+article footer a {
+  display: inline-block;
+  margin-top: 1em;
 }
 
 /* Site header */
@@ -125,6 +125,19 @@ header.site-header {
   font-size: 1rem;
   background: $link;
   border-bottom: 1px solid $link-dark;
+
+  a {
+    color: #fff;
+    line-height: 1.75rem;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
+  .current {
+    font-weight: bold;
+  }
 
   .home,
   .feed {
@@ -170,19 +183,6 @@ nav {
   }
 }
 
-header a {
-  color: #fff;
-  line-height: 1.75rem;
-
-  &:hover {
-    text-decoration: none;
-  }
-}
-
-header .current {
-  font-weight: bold;
-}
-
 /* Article header: title and tags */
 .article-meta {
   text-align: center;
@@ -192,6 +192,10 @@ header .current {
   padding: 5px;
   border: 1px dotted;
   margin-bottom: 20px;
+
+  h1 {
+    font-size: 2.2em;
+  }
 
   a {
     color: #fff;
@@ -221,12 +225,9 @@ header .current {
   }
 }
 
-.title {
-  font-size: 1.1em;
-}
 
-/* Footer */
-footer {
+/* Site footer */
+body > footer {
   text-align: center;
 
   a {
@@ -250,9 +251,4 @@ footer {
     left: 0.5em;
     top: 0.5em;
   }
-}
-
-.back-home {
-  display: inline-block;
-  margin-top: 1em;
 }

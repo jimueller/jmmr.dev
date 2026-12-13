@@ -1,8 +1,6 @@
 {{ partial "header.html" . }}
-<main id="main">
-<article>
-<div class="article-meta">
-  <h1><span class="title">{{ .Title | markdownify }}</span></h1>
+<header class="article-meta">
+  <h1>{{ .Title | markdownify }}</h1>
 
   <p class="terms">
     {{ range $i := (slice "categories" "tags") }}
@@ -11,22 +9,19 @@
     {{ end }}
     {{ end }}
   </p>
-</div>
+</header>
 
-{{ if .Params.toc }}
-{{ .TableOfContents }}
-{{ end }}
-<div class="content-wrapper">
-  <div class="post-body">
-    {{ .Content }}
-  </div>
+<main id="main">
+<article>
+  {{ if .Params.toc }}
+  {{ .TableOfContents }}
+  {{ end }}
+  {{ .Content }}
 
-  <a class="back-home" href="{{ "/" | relURL }}"><span aria-hidden="true">←</span> Back to home</a>
-
-  <footer class="article-footer">
-    {{ if .Params.date }}<p class="date">Created: <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></p>{{ end }}
+  <footer>
+    <a href="{{ "/" | relURL }}"><span aria-hidden="true">←</span> Back to home</a>
+    {{ if .Date }}<p>Created: <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></p>{{ end }}
   </footer>
-</div>
 </article>
 </main>
 
