@@ -76,7 +76,7 @@ const results = useQueries({
 ```
 
 
-Reference: [useQueries](https://tanstack.com/query/v4/docs/reference/useQueries)
+Reference: [useQueries](https://tanstack.com/query/v4/docs/framework/react/reference/useQueries)
 
 ### Dependent Queries
 
@@ -239,4 +239,4 @@ const makesQuery = useQuery(['makes'], ()=> fetchMakes(), {
 
 ### Considerations
 
-If you are using a stale time with your queries, you can tell react-query what the "load" time of the `initialData` is, so it will know whether to re-fetch. Refer to [`initialDataUpdatedAt`](https://tanstack.com/query/v4/docs/guides/initial-query-data#staletime-and-initialdataupdatedat)
+If you are using a stale time with your queries, you can tell react-query what the "load" time of the `initialData` is, so it will know whether to re-fetch. Refer to [`initialDataUpdatedAt`](https://tanstack.com/query/v4/docs/framework/react/guides/initial-query-data#staletime-and-initialdataupdatedat)

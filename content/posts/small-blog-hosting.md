@@ -21,7 +21,7 @@ The setup so far.
 
 - small FreeBSD droplet on DigitalOcean (raspberry pi someday?)
 - [lighttpd](https://www.lighttpd.net/) server, mainly because it has light in the name and I've never used it before
-- [letsencrypt](https://letsencrypt.org/) for tls via [certbot](https://certbot.eff.org/lets-encrypt/freebsd-other)
+- [letsencrypt](https://letsencrypt.org/) for tls via [certbot](https://certbot.eff.org/)
 - hugo for the blog
 
 ## Digital Ocean
