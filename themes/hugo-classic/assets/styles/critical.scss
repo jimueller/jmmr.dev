@@ -289,3 +289,86 @@ body > footer {
     top: 0.5em;
   }
 }
+
+/* Print: drop site chrome, save ink, and show where links go. */
+@media print {
+  html {
+    background: none;
+  }
+
+  body {
+    max-width: none;
+    color: #000;
+  }
+
+  header.site-header,
+  body > footer,
+  .skip-link,
+  #TableOfContents {
+    display: none;
+  }
+
+  main {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  article {
+    font-size: 11pt;
+    hyphens: manual;
+  }
+
+  .article-meta {
+    background: none;
+    color: #000;
+    border: 0;
+    border-bottom: 1px solid #000;
+    text-align: left;
+
+    a,
+    .terms {
+      color: #000;
+    }
+
+    .terms > a {
+      background: none;
+      padding: 0;
+    }
+  }
+
+  pre {
+    box-shadow: none;
+    background: none;
+    white-space: pre-wrap;
+    break-inside: avoid;
+  }
+
+  code {
+    background: none;
+  }
+
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  img,
+  table,
+  blockquote,
+  li {
+    break-inside: avoid;
+  }
+
+  /* Spell out external link targets, which paper can't click. */
+  article a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+
+  article footer a {
+    display: none;
+  }
+}
