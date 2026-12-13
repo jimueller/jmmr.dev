@@ -1,6 +1,8 @@
 {
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "syntax": "python3 scripts/gen-syntax-css.py",
+    "syntax:check": "python3 scripts/gen-syntax-css.py --check"
   },
   "repository": {
     "type": "git",

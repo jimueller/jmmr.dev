@@ -56,6 +56,8 @@ jobs:
         with:
           # Full history so Hugo can derive each page's last-modified date from git.
           fetch-depth: 0
+      - name: Check syntax highlight contrast
+        run: python3 scripts/gen-syntax-css.py --check
       - name: Build with Hugo
         env:
           HUGO_ENVIRONMENT: production

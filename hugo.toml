@@ -14,8 +14,8 @@ ignoreFiles = ["\\.Rmd$", "_files$", "_cache$"]
         lineNoStart = 1
         lineNos = false
         lineNumbersInTable = true
-        # Classes, not inline styles: the CSP blocks style="" attributes. Colors live in
-        # themes/hugo-classic/assets/styles/syntax.css.
+        # Classes, not inline styles: the CSP blocks style="" attributes. Colors are generated into
+        # themes/hugo-classic/assets/styles/syntax.css by `npm run syntax`.
         noClasses = false
         tabWidth = 2
 

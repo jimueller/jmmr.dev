@@ -3,6 +3,8 @@ $link: #0b63ce;
 $link-dark: #084a9a;
 $surface: #eee;
 $tag: #0cffa9;
+$code-bg: #f6f8fa;
+$code-border: #d0d7de;
 
 // Fonts
 $font-meta: Verdana, Geneva, Tahoma, sans-serif;
@@ -55,15 +57,16 @@ a {
 code {
   font-family: $font-mono;
   font-size: 85%;
-  background: $surface;
+  background: $code-bg;
 }
 
 pre {
   font-family: $font-mono;
-  border: 1px solid #ccc;
-  box-shadow: 3px 3px 3px #ddd;
-  background: $surface;
-  padding: 1em;
+  border: 1px solid $code-border;
+  border-radius: 6px;
+  background: $code-bg;
+  padding: 1em 1.25em;
+  line-height: 1.5;
   overflow-x: auto;
 
   code {
@@ -393,7 +396,6 @@ body > footer {
   }
 
   pre {
-    box-shadow: none;
     background: none;
     white-space: pre-wrap;
     break-inside: avoid;
