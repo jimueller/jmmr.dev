@@ -21,6 +21,10 @@
   <link rel="alternate" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="jmmr.dev ({{ .Name }})" />
   {{- end }}
   {{- end }}
+  {{- /* Identity links (the [[menu.feed]] entries) for rel="me" verification, e.g. IndieWeb and Mastodon. */}}
+  {{- range site.Menus.feed }}
+  <link rel="me" href="{{ .URL }}" />
+  {{- end }}
   {{ hugo.Generator }}
   <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
 
