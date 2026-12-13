@@ -31,6 +31,11 @@
   {{ $sassOpts := dict "transpiler" "dartsass" "enableSourceMap" hugo.IsServer "outputStyle" "compressed" }}
   {{ $style := resources.Get "styles/critical.scss" | css.Sass $sassOpts | fingerprint }}
   <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  {{- /* Highlight colors: a separate file, only on pages that contain highlighted code. */}}
+  {{- if and .IsPage (strings.Contains .Content "class=\"chroma\"") }}
+  {{- $syntax := resources.Get "styles/syntax.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $syntax.RelPermalink }}">
+  {{- end }}
   {{- /* Own file, not inline: the CSP only allows scripts from 'self'. */}}
   {{- $copyJS := resources.Get "js/copy-code.js" | minify | fingerprint }}
   <script src="{{ $copyJS.RelPermalink }}" defer></script>

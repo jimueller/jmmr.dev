@@ -14,8 +14,9 @@ ignoreFiles = ["\\.Rmd$", "_files$", "_cache$"]
         lineNoStart = 1
         lineNos = false
         lineNumbersInTable = true
-        noClasses = true
-        style = "vs"
+        # Classes, not inline styles: the CSP blocks style="" attributes. Colors live in
+        # themes/hugo-classic/assets/styles/syntax.css.
+        noClasses = false
         tabWidth = 2
 
 # Related content: any shared tag or category counts, and older and newer pages are both eligible.
