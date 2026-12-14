@@ -4,6 +4,10 @@
   <header class="article-meta">
     <h1>{{ .Title | markdownify }}</h1>
     {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    {{ if .Date }}<p class="byline">
+      Created <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+      {{ if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") }}· Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2 Jan 2006" }}</time>{{ end }}
+    </p>{{ end }}
   </header>
 
   {{ with .Params.recipe }}
@@ -26,7 +30,6 @@
 
   <footer>
     <a href="{{ "/recipes/" | relURL }}"><span aria-hidden="true">←</span> All recipes</a>
-    {{ if .Date }}<p>Created: <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time></p>{{ end }}
   </footer>
 </article>
 </main>
