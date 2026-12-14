@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Generate themes/hugo-classic/assets/styles/syntax.css from Chroma's "github" style and verify WCAG AA contrast.
+"""Generate themes/hugo-classic/assets/styles/syntax.css from Chroma's "monokai" style and verify WCAG AA contrast.
 
 Run: npm run syntax        (regenerate, then verify)
      npm run syntax:check  (verify only; exits non-zero on failure, for CI)
 
-The code background lives in critical.scss ($code-bg) and is read from there, so changing it re-checks every color.
+The code background lives in critical.scss ($pre-bg) and is read from there, so changing it re-checks every color.
 Chroma's own backgrounds are stripped. Line numbers and highlighted lines are set via Chroma flags below, so the
 generated file never needs hand edits.
 """
@@ -14,12 +14,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CSS = ROOT / "themes/hugo-classic/assets/styles/syntax.css"
 SCSS = ROOT / "themes/hugo-classic/assets/styles/critical.scss"
-STYLE = "github"
+STYLE = "monokai"
 MIN_RATIO = 4.5
-LINE_NUMBER_FG = "#636363"
-HIGHLIGHT = "#1f2328 bg:#eef1f5"
+LINE_NUMBER_FG = "#9a9a9a"
+HIGHLIGHT = "#f8f8f2 bg:#30312a"
 # Chroma colors that miss AA somewhere (e.g. on highlighted lines), swapped for the nearest passing shade.
-COLOR_FIXES = {"#6a737d": "#57606a"}
+COLOR_FIXES = {"#75715e": "#a8a48c", "#f92672": "#ff6b9d", "#7f7f7f": "#9a9a9a"}
 SKIP = {"w", "err"}  # whitespace and error tokens carry no readable text
 
 def lum(h):
@@ -49,7 +49,7 @@ def generate():
     CSS.write_text(header + css + "\n")
 
 def check():
-    bg = re.search(r"\$code-bg:\s*(#[0-9a-fA-F]{3,6})", SCSS.read_text()).group(1)
+    bg = re.search(r"\$pre-bg:\s*(#[0-9a-fA-F]{3,6})", SCSS.read_text()).group(1)
     bad = []
     for m in re.finditer(r"\.chroma \.(\w+) \{([^}]*)\}", CSS.read_text()):
         name, body = m.groups()

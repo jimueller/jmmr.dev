@@ -5,6 +5,9 @@ $surface: #eee;
 $tag: #0cffa9;
 $code-bg: #f6f8fa;
 $code-border: #d0d7de;
+$pre-bg: #272822;
+$pre-border: #3e3d32;
+$pre-fg: #f8f8f2;
 
 // Fonts
 $font-meta: Verdana, Geneva, Tahoma, sans-serif;
@@ -62,9 +65,10 @@ code {
 
 pre {
   font-family: $font-mono;
-  border: 1px solid $code-border;
+  border: 1px solid $pre-border;
   border-radius: 6px;
-  background: $code-bg;
+  background: $pre-bg;
+  color: $pre-fg;
   padding: 1em 1.25em;
   line-height: 1.5;
   overflow-x: auto;
@@ -202,14 +206,14 @@ article .code-block > pre:focus {
   padding: 0.15em 0.6em;
   font-family: $font-meta;
   font-size: 0.75rem;
-  color: #333;
-  background: #fff;
-  border: 1px solid #ccc;
+  color: $pre-fg;
+  background: $pre-border;
+  border: 1px solid #5a594d;
   border-radius: 3px;
   cursor: pointer;
 
   &[aria-pressed="true"] {
-    background: #e6ebf1;
+    background: #4e4d40;
   }
 
   &[hidden] {
@@ -452,8 +456,14 @@ body > footer {
 
   pre {
     background: none;
+    border-color: #999;
     white-space: pre-wrap;
     break-inside: avoid;
+
+    &,
+    * {
+      color: #000 !important;
+    }
   }
 
   code {
