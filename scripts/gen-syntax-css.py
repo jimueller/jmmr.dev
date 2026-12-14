@@ -40,7 +40,8 @@ def generate():
          f"--lineNumbersTableStyle={LINE_NUMBER_FG}", f"--lineNumbersInlineStyle={LINE_NUMBER_FG}",
          f"--highlightStyle={HIGHLIGHT}"],
         check=True, capture_output=True, text=True).stdout
-    lines = [l for l in out.splitlines() if not re.match(r"/\* Background \*/", l)]
+    # Lexers flag valid-but-unlexable text (e.g. JSX closing tags in a js block) as errors; don't paint them.
+    lines = [l for l in out.splitlines() if not re.match(r"/\* (Background|Error) \*/", l)]
     lines = [re.sub(r"background-color:#[0-9a-fA-F]{3,6};?", "", l) if "/* PreWrapper */" in l else l for l in lines]
     css = "\n".join(lines)
     for old, new in COLOR_FIXES.items():

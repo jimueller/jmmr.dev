@@ -18,7 +18,7 @@ Using mod_expire is pretty easy to set the Expire and Cache-Control response hea
 
 Being new to lighttpd and having a pretty simple setup, I decided to just keep all configurtion in a `lighttpd.conf` file for now. I have a section near the top to enable modules, so I added mod_expire.
 
-{{<highlight conf>}}
+{{<highlight lighttpd>}}
 server.modules += ("mod_expire")
 {{</highlight>}}
 
@@ -28,13 +28,13 @@ As mentioned earlier, I'm just concerned with the css and javascript so I'm usin
 
 The syntax for mimetypes is:
 
-```conf
+```lighttpd
 expire.mimetype = ("mime/type" => <access|modification> plus <number> <years|months|days|hours|minutes|seconds>)
 ```
 
 I'd guess that you could probably put multiple mimetypes in a single line, but I didn't feel like looking up exactly how to do that so I kept each mimetype on a separate line. If I ever do want to configure different expiration settings per mimetype this allows me to do that.
 
-{{<highlight conf>}}
+{{<highlight lighttpd>}}
 #######################################################################
 
 ##
@@ -55,7 +55,7 @@ expire.mimetypes += ("application/javascript" => "modification plus 30 days")
 
 After configuration, I restarted the lighttpd server and loaded up the site. Upon inspecting the headers for a javascript and stylesheet, I can now see the appropriate headers set.
 
-```
+```http
 HTTP/1.1 200 OK
 Content-Type: application/javascript
 ETag: "1717575643"

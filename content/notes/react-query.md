@@ -41,7 +41,7 @@ Can just have two separate `useQuery` functions.  Render may look odd basically 
 
 Create a query function to load multiple requests, most simplistic but has limited options on error handling and performance
 
-```js
+```jsx
 function getBranchesAndTags(repoId) {
   return Promise.all([
    fetch(`https://api.github.com/repos/${repoId}/branches`).then(res => res.json()),
@@ -204,24 +204,29 @@ const carQuery = useQuery(['cars', model], ()=>fetchCar(model), {
 
 If you have a good idea where the user might go next, you can prefetch data.  An example is when hovering over a link, you can prefech the data for the next "page".
 
-```javascript
-
-export default function CarList(){
+```jsx
+export default function CarList() {
   const queryClient = useQueryClient();
-  const cars = useQuery();
+  const { data: cars } = useQuery();
 
   return (
     <ul>
-      cars.map(car => {
-       return <li key={car.model} onMouseOver={()=>{
-	      // load the data that will be needed on the car model page if link is clicked
-          queryClient.prefechQuery(['cars', car.model], ()=> fetchCar(car.model));
-	   }>{car.model}</li>
-	  }
-	</ul>
+      {cars.map(car => {
+        return (
+          <li
+            key={car.model}
+            onMouseOver={() => {
+              // load the data that will be needed on the car model page if link is clicked
+              queryClient.prefetchQuery(['cars', car.model], () => fetchCar(car.model));
+            }}
+          >
+            {car.model}
+          </li>
+        )
+      })}
+    </ul>
   )
 }
-
 ```
 
 ### Placeholder
