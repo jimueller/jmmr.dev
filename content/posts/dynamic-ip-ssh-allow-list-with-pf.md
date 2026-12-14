@@ -18,7 +18,7 @@ This site is hosted on a Vultr OpenBSD VM and I SSH into it to perform maintenan
 
 ## Using sshd_config
 
-With `/etc/ssh/sshd_config`, it is possible to use a `Match` directive to allow as user to only login from certain IP addresses.
+With `/etc/ssh/sshd_config`, it is possible to use a `Match` directive to allow a user to only login from certain IP addresses.
 
 ```
 Match User someuser
@@ -93,7 +93,7 @@ pfctl -t allowssh -T show
 
 That command should list the current IP.
 
-Now that I have a working script, the next step was to have it run on boot. This can be done on OpenBSD with `/etc/rc.local`, which will during the init process after pf and dns are running so the table can be populated.
+Now that I have a working script, the next step was to have it run on boot. This can be done on OpenBSD with `/etc/rc.local`, which will run during the init process after pf and dns are running so the table can be populated.
 
 I edited it to run my script.
 
@@ -101,7 +101,7 @@ I edited it to run my script.
 /home/myuser/scripts/pf_allowssh_update.sh
 ```
 
-With that, I'll allways be able to ssh in after a reboot. With that taken care of, I need to run the script on an interval to catch anytime my IP address updates. I setup a `cron` job to run the script every five minutes.
+With that, I'll always be able to ssh in after a reboot. With that taken care of, I need to run the script on an interval to catch anytime my IP address updates. I setup a `cron` job to run the script every five minutes.
 
 On OpenBSD, if you do not already have a crontab, you can set one up with the following steps.
 
@@ -118,7 +118,7 @@ Populate the crontab with the following line to run the script [every 5 minutes]
 */5 * * * * root /home/myuser/scripts/pf_allowssh_update.sh
 ```
 
-The final step was testing it out. I flushed the table manually and then existed my ssh session.
+The final step was testing it out. I flushed the table manually and then exited my ssh session.
 
 ```
 pfctl -t allowssh -T flush

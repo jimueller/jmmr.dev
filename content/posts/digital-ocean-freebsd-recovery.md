@@ -24,7 +24,7 @@ accept password ssh logins.
 
 Back to the point of this post, I had setup the FreeBSD Droplet back when Digital Ocean offered
 that. It had automatically uploaded my ssh key to the server so I never knew what the account password
-was.  Digital Ocean in the mean time stopped offering password resets through their web UI for FreeBSD.
+was.  Digital Ocean in the meantime stopped offering password resets through their web UI for FreeBSD.
 So I needed a way to get back into my server.  I knew I could reset passwords if I could get to the
 single user mode.
 
@@ -37,6 +37,6 @@ For quick reference, the steps are
 1. **Reboot** the droplet from **Power** > **Power cycle**
 1. Go back to the **Console** window and watch the startup.
 1. The FreeBSD menu will display, and choose **Option 2** to **Boot Single user**
-1. Mount the file system as read-write with `mount –o rw –u /`
+1. Mount the file system as read-write with `mount -o rw -u /`
 
 At this point you can reset a user password with the `passwd` utility.

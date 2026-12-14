@@ -43,7 +43,7 @@ freebsd-update install
 freebsd-update install
 
 ; Reboot
-shutdown-update install
+freebsd-update install
 ```
 
 # Managing Services (init and rc)

@@ -1,6 +1,6 @@
 ---
 title: "Italian Sausage Soup"
-description: "A creamy one-pot soup with Italian sausage, ditalini, and garlic and herb Boursin."
+description: "A creamy one-pot soup with Italian sausage, cavatappi, and garlic and herb Boursin."
 date: 2026-12-12
 categories:
   - recipes
@@ -15,7 +15,7 @@ recipe:
     - "4–5 cloves garlic, minced"
     - "28 oz canned diced tomatoes"
     - "8 cups chicken broth"
-    - "16 oz cavatapi pasta (or whatever you want)"
+    - "16 oz cavatappi pasta (or whatever you want)"
     - "1/2 cup heavy cream"
     - "1/2 cup grated Parmesan cheese"
     - "1 package garlic & herb Boursin cheese"

@@ -21,7 +21,7 @@ References:
 
 ### `console.dir()`
 
-Displays an interactive list of the properties of the provided object. I believe this was a bigger deal with Internet Explorer debugging. It's been a while, but I believe in IE, `console.log(object)` would call result in the highly useful `"[object Object]"` whereas `console.dir(object)` would list the properties. There's less of a distinction in Firefox and Chrome.
+Displays an interactive list of the properties of the provided object. I believe this was a bigger deal with Internet Explorer debugging. It's been a while, but I believe in IE, `console.log(object)` would result in the highly useful `"[object Object]"` whereas `console.dir(object)` would list the properties. There's less of a distinction in Firefox and Chrome.
 
 In Firefox, `console.dir(object)` will print the inspectable object expanded automatically to the first layer.
 
@@ -41,7 +41,7 @@ Measure performance of a chunk of code.
 
 ## User Timing API
 
-The User Timing API provides a way to mark points in the browser performance tools. It's a much better alternative then expaning a bunch of anonymous methods and drilling down to find a click event.
+The User Timing API provides a way to mark points in the browser performance tools. It's a much better alternative than expanding a bunch of anonymous methods and drilling down to find a click event.
 
 ### `performance.mark()`
 

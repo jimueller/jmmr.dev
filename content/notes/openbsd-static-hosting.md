@@ -49,7 +49,7 @@ And the `/var/www/logs/error.log` shows:
 The reason is the chroot to `/var/www`, which means `/dev/null` is no longer visible to the process.  You have
 to make a fake `/dev/null`.
 
-Luckily, I found [a post on daemonforums](https://daemonforums.org/showthread.php?t=11791) which linked to the the solution on [Reddit](https://www.reddit.com/r/openbsd/comments/nygjdm/lighttpd_cant_find_devnull_on_69/h1kl7ge/).
+Luckily, I found [a post on daemonforums](https://daemonforums.org/showthread.php?t=11791) which linked to the solution on [Reddit](https://www.reddit.com/r/openbsd/comments/nygjdm/lighttpd_cant_find_devnull_on_69/h1kl7ge/).
 
 The steps I followed were 1-4 from that post.  There was no `nodev` restriction for `/var`
 

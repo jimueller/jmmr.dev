@@ -14,11 +14,11 @@ aliases:
   - /posts/miniflux-on-freebsd/
 ---
 
-I don't use RSS readers much these days, not since Google killed Reader. However, I missed having a way to subscribe to blogs and be able to keep tabs on what's going on. Somewhere I came across [miniflux](https://miniflux.app) and I liked it's style and minimal and responsive design.
+I don't use RSS readers much these days, not since Google killed Reader. However, I missed having a way to subscribe to blogs and be able to keep tabs on what's going on. Somewhere I came across [miniflux](https://miniflux.app) and I liked its style and minimal and responsive design.
 
-I decided it would be good to host this on my Digital Ocean droplet that's hosting this site, since I don't really want to host anything public from my home network. Also, the blog doesn't get much (any? its ok) traffic so that should be no issue.
+I decided it would be good to host this on my Digital Ocean droplet that's hosting this site, since I don't really want to host anything public from my home network. Also, the blog doesn't get much (any? it's ok) traffic so that should be no issue.
 
-## Create Sub-domian
+## Create Subdomain
 
 First step was to setup a subdomain to access it from. I went to the Digital Ocean control panel and created a new A record for the subdomain (rdr.jmmr.dev) pointing to my droplet. Often this is easier to manage when setting up a reverse proxy, but it does look like miniflux can handle it. Even so, I hadn't used lighttpd as a reverse proxy before, so I'd prefer to keep it simple. In hindsight, this probably would have been fine.
 
@@ -42,7 +42,7 @@ postgresql13-server-13.3_1     PostgreSQL is the most advanced open-source datab
 I installed the three required packages miniflux needs for postgres
 
 ```sh
-sudo pkg install postgresql13-server-13.3_1 postgresql13-contrib-13.3 postgresql13.3
+sudo pkg install postgresql13-server-13.3_1 postgresql13-contrib-13.3 postgresql13-client-13.3
 ```
 
 Next I initialized postgres...
@@ -94,7 +94,7 @@ psql miniflux -c 'create extension hstore'
 CREATE EXTENSION
 ```
 
-There are a couple of options to add the enable the HSTORE extension, I went with the route of temporarily granting SUPERUSER permissions to the miniflux user.
+There are a couple of options to enable the HSTORE extension, I went with the route of temporarily granting SUPERUSER permissions to the miniflux user.
 
 **Remember to change this back after running migrations**
 
@@ -122,7 +122,7 @@ Switch to the postgres user and disable SUPERUSER for miniflux user
 
 ```
 su - postgres
-psql ALTER USER miniflux WITH NOSUPERUSER;
+psql -c 'ALTER USER miniflux WITH NOSUPERUSER;'
 ```
 
 Switch back to your user account
@@ -142,7 +142,7 @@ sudo service miniflux start
 
 ## Configure lighttpd to reverse proxy requests to miniflux
 
-Lighttpd is already running this blog on jmmr.dev, so I needed to proxy request for `rdr.jmmr.dev` to miniflux. Lighttpd has [mod_proxy](https://redmine.lighttpd.net/projects/1/wiki/Docs_ModProxy) for this task.
+Lighttpd is already running this blog on jmmr.dev, so I needed to proxy requests for `rdr.jmmr.dev` to miniflux. Lighttpd has [mod_proxy](https://redmine.lighttpd.net/projects/1/wiki/Docs_ModProxy) for this task.
 
 First I enabled mod_proxy in the config file (/usr/local/etc/lighttpd/lighttpd.conf)
 
@@ -179,7 +179,7 @@ sudo service lighttpd restart
 
 ## Let's Encrypt
 
-Next I needed to update my LE cert to also be valid for the new subdomain. Let's encrypt has a handy command, expand, to add an additional DNS name to an existing configuration.
+Next I needed to update my LE cert to also be valid for the new subdomain. Let's Encrypt has a handy command, expand, to add an additional DNS name to an existing configuration.
 
 ```sh
 certbot --expand -d jmmr.dev,rdr.jmmr.dev

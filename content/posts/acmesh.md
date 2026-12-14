@@ -1,6 +1,6 @@
 ---
 title: "acme.sh with lighttpd"
-description: Switching from Certbot to acme.sh for certificates with lighttp on FreeBSD and DigitalOcean
+description: Switching from Certbot to acme.sh for certificates with lighttpd on FreeBSD and DigitalOcean
 date: 2022-10-15T13:40:43-05:00
 categories:
   - hosting
@@ -13,7 +13,7 @@ aliases:
   - /posts/acmesh/
 ---
 
-After a FreeBSD upgrade seemed to break my Certbot certificate renewal process, I decided to switch to use [acme.sh](https://acme.sh/) instead. The process was pretty straightfoward and I like the idea of just using a basic shell script to manage certificates.
+After a FreeBSD upgrade seemed to break my Certbot certificate renewal process, I decided to switch to use [acme.sh](https://acme.sh/) instead. The process was pretty straightforward and I like the idea of just using a basic shell script to manage certificates.
 
 ## Install acme.sh
 
@@ -27,7 +27,7 @@ curl https://get.acme.sh | sh -s email=my@example.com
 
 This site is a FreeBSD droplet on Digital Ocean using Digital Ocean DNS.
 
-Followed the [acme.sh Digitial Ocean DNS directions](https://github.com/acmesh-official/acme.sh/wiki/dnsapi#20-use-digitalocean-api-native) to generate and set an API key.
+Followed the [acme.sh Digital Ocean DNS directions](https://github.com/acmesh-official/acme.sh/wiki/dnsapi#20-use-digitalocean-api-native) to generate and set an API key.
 
 Then issued a cert.
 
@@ -52,7 +52,7 @@ ssl.privkey = "/path/to/jmmr.dev/privkey.pem"
 ssl.pemfile = "/path/to/jmmr.dev/fullchain.pem"
 ```
 
-Now we can run the acme.sh `--install-cert command to perform the copy. It's also important to specify the `--reloadcmd` to ensure lighttpd picks up the new certs after they're copied. I'm just restarting lighttpd since it's fast, it's just hosting static files, and there's not enough traffic to care about dropping connections. It may be possible to more gracefully reload the certs if needed.
+Now we can run the acme.sh `--install-cert` command to perform the copy. It's also important to specify the `--reloadcmd` to ensure lighttpd picks up the new certs after they're copied. I'm just restarting lighttpd since it's fast, it's just hosting static files, and there's not enough traffic to care about dropping connections. It may be possible to more gracefully reload the certs if needed.
 
 ```sh
 acme.sh --install-cert -d jmmr.dev \

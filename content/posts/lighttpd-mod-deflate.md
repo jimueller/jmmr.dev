@@ -16,7 +16,7 @@ Configuring mod_deflate for lighttpd was pretty simple overall, the main challen
 
 mod_deflate will compress files over the wire, with the option of caching the compressed files.
 
-The lighttp wiki has all the info on setting up basic compression so I'll just cover the trickier part of clearing the file cache.
+The lighttpd wiki has all the info on setting up basic compression so I'll just cover the trickier part of clearing the file cache.
 
 The first step is setting the cache directory in the lighttpd.conf file.
 
@@ -24,7 +24,7 @@ The first step is setting the cache directory in the lighttpd.conf file.
 deflate.cache-dir = "/var/lighttpd/deflate/cache"
 ```
 
-Next, create that directory and give the lighttpd user/group read and write premissions.
+Next, create that directory and give the lighttpd user/group read and write permissions.
 
 ```sh
 mkdir -p /var/lighttpd/deflate/cache

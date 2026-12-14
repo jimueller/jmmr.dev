@@ -19,12 +19,12 @@ Match query key to the rest api in the order of least to most specific.  Name th
 // `https://api.github.com/repos/:owner/:repo/issues?state=open`
 
 
-// Match least to most specifc in query key
+// Match least to most specific in query key
 const issueQuery = useQuery(["issues", owner, repo, { state:"open"}], queryFunc);
 ```
 ## Create Custom Hook
 
-It's possible to use the useQuery hook directly in a component, but it's better to extract it into it's own hook. This allows re-use across multiple components and protects against
+It's possible to use the useQuery hook directly in a component, but it's better to extract it into its own hook. This allows re-use across multiple components and protects against
 accidental re-use of query keys across separate queries.
 
 ## Parallel, Dependent, and Deferred Queries
@@ -80,7 +80,7 @@ Reference: [useQueries](https://tanstack.com/query/v4/docs/framework/react/refer
 
 ### Dependent Queries
 
-Use async/await and the `enabled: true|false` configuration option.  You can get crazy with with the `fetchStatus` to handle when all data is ready to render.
+Use async/await and the `enabled: true|false` configuration option.  You can get crazy with the `fetchStatus` to handle when all data is ready to render.
 
 ### Deferred Queries
 
@@ -112,7 +112,7 @@ Similar to dependent queries, but wait for user input.  Basically use the same `
 
 ##### Automatic triggers
 
-- Query is fetch when component mounts (isLoading)
+- Query is fetched when component mounts (isLoading)
 - On window focus, stale queries are re-fetched (i.e. when switching back to browser tab, etc). `refetchOnWindowFocus` defaults to `true`
 - On network re-connect - if network connection is lost, will re-fetch, `refetchOnReconnect` defaults to `true`
 - Interval - `refetchInterval` - re-fetches even if cache is still `fresh` - use case for rapidly changing data (stock ticker or messages?)
@@ -125,11 +125,11 @@ Use cases
 - Web socket message -- chat to get latest messages / notifications, real time update notifications
 - Refresh button
 
-Typically invalide queries and let react-query decide what to re-fetch based on query key **and** if the query is active.  Will smartly not re-fetch queries that are not active on the page.
+Typically invalidate queries and let react-query decide what to re-fetch based on query key **and** if the query is active.  Will smartly not re-fetch queries that are not active on the page.
 
 You can call `refetchQueries` if you know you need to force a re-fetch
 
-By specifiying a query key to invalidate or refetch, react-query will determine which queryies need to be refetched.
+By specifying a query key to invalidate or refetch, react-query will determine which queries need to be refetched.
 
 ```javascript
 // Note: you wouldn't actually write separate todos queries like this
@@ -141,10 +141,10 @@ const usersOpenTodosQuery = useQuery(['todos', userId, 'open']);  // 4
 queryClient.refetchQueries(['users']); // => refetches 1
 queryClient.refetchQueries(['todos']); // => refetches 2,3,4
 queryClient.refetchQueries(['todos', userId]); // => refetches 3,4
-queryClient.refetchQueries(['todos', userId, 'open', {exact:true}); // => only refetches #4
+queryClient.refetchQueries(['todos', userId, 'open'], {exact:true}); // => only refetches #4
 ```
 
-There are other options to match certain querys such as `type: 'active'|'stale'|'all'`
+There are other options to match certain queries such as `type: 'active'|'stale'|'all'`
 
 ## Error Handling
 
@@ -182,15 +182,15 @@ async function fetchCars(queryClient){
 
   // prime individual car query using the query key
   cars.forEach(car => {
-    // puts car data in cache, !! imporant that query key matches
+    // puts car data in cache, !! important that query key matches
     queryClient.setQueryData(['cars', car.model], car);
-  }
+  });
 
   return cars;
 }
 ```
 
-You could do somthing similar with `initalData` option on `useQuery()`
+You could do something similar with `initialData` option on `useQuery()`
 
 ```javascript
 const car = {}; // <= some car object that was already loaded
@@ -202,7 +202,7 @@ const carQuery = useQuery(['cars', model], ()=>fetchCar(model), {
 
 ### Prefetching
 
-If you have a good idea where the user might go next, you can prefetch data.  An example is when hovering over a link, you can prefech the data for the next "page".
+If you have a good idea where the user might go next, you can prefetch data.  An example is when hovering over a link, you can prefetch the data for the next "page".
 
 ```jsx
 export default function CarList() {
@@ -237,7 +237,7 @@ A final option is to load some placeholder "fake" or static data that will be re
 const makes = ["Ford", "Chevy", "Ferrari"]; // <= some static data that isn't likely to change
 
 const makesQuery = useQuery(['makes'], ()=> fetchMakes(), {
-  placeHolderData: makes
+  placeholderData: makes
 });
 
 ```
