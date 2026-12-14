@@ -1,20 +1,25 @@
 // Adds "Copy" and "Wrap" buttons to code blocks in articles. Widening long
-// blocks is pure CSS (see .code-block in critical.scss); this script only adds
-// what CSS can't. Progressive enhancement: without JS, code blocks still widen.
+// blocks on focus is pure CSS (see .code-block in critical.scss); this script
+// only adds what CSS can't. Progressive enhancement: without JS, code blocks
+// still widen when focused.
 (function () {
   var blocks = [];
 
-  function update(block) {
-    var pre = block.pre;
-    pre.classList.remove("is-wrapped");
-    var overflows = pre.scrollWidth > pre.clientWidth + 1;
-    block.wrapButton.hidden = !overflows && !block.wrapped;
-    pre.classList.toggle("is-wrapped", block.wrapped);
+  function render(block) {
+    block.pre.classList.toggle("is-wrapped", block.wrapped);
     block.wrapButton.setAttribute("aria-pressed", String(block.wrapped));
   }
 
-  function updateAll() {
-    blocks.forEach(update);
+  // Show "Wrap" only for blocks that overflow when collapsed. Measured while
+  // unfocused, so the widened (focused) width doesn't skew the result.
+  function measureAll() {
+    blocks.forEach(function (block) {
+      if (block.wrap.contains(document.activeElement)) return;
+      block.pre.classList.remove("is-wrapped");
+      var overflows = block.pre.scrollWidth > block.pre.clientWidth + 1;
+      block.wrapButton.hidden = !overflows && !block.wrapped;
+      render(block);
+    });
   }
 
   document.querySelectorAll("article pre").forEach(function (pre) {
@@ -27,7 +32,7 @@
     tools.className = "code-tools";
     wrap.appendChild(tools);
 
-    var block = { pre: pre, wrapped: false };
+    var block = { wrap: wrap, pre: pre, wrapped: false };
 
     var wrapButton = document.createElement("button");
     wrapButton.type = "button";
@@ -37,7 +42,7 @@
     wrapButton.setAttribute("aria-label", "Toggle line wrapping");
     wrapButton.addEventListener("click", function () {
       block.wrapped = !block.wrapped;
-      update(block);
+      render(block);
     });
     tools.appendChild(wrapButton);
     block.wrapButton = wrapButton;
@@ -70,10 +75,10 @@
     }
   });
 
-  updateAll();
+  measureAll();
   var raf;
   window.addEventListener("resize", function () {
     cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(updateAll);
+    raf = requestAnimationFrame(measureAll);
   });
 })();

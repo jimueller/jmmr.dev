@@ -53,31 +53,31 @@ Luckily, I found [a post on daemonforums](https://daemonforums.org/showthread.ph
 
 The steps I followed were 1-4 from that post.  There was no `nodev` restriction for `/var`
 
-    1. change into that directory
+1. change into that directory
 
-    ```
-    # cd /var/lighttpd/chroot/
-    ```
+   ```
+   # cd /var/lighttpd/chroot/
+   ```
 
-    2. create a dev/ directory in there
+2. create a dev/ directory in there
 
-    ```
-    # mkdir dev
-    ```
+   ```
+   # mkdir dev
+   ```
 
-    3. set the permissions on it
-    
-    ```
-    # chmod 755 dev
-    # chown root:wheel dev
-    ```
+3. set the permissions on it
 
-    4. make the expected null device in there and make it world-accessible
+   ```
+   # chmod 755 dev
+   # chown root:wheel dev
+   ```
 
-    ```
-    mknod dev/null c 2 2
-    chmod 666 dev/null
-    ```
+4. make the expected null device in there and make it world-accessible
+
+   ```
+   mknod dev/null c 2 2
+   chmod 666 dev/null
+   ```
 
 Re-running the rcctl start command was successful.
 

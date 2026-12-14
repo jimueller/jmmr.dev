@@ -141,22 +141,41 @@ article {
   }
 }
 
-/* Wide code: grow past the reading column to fit the longest line, centered,
-   capped at the body width (or the viewport on small screens); beyond that
-   the block scrolls. Pure CSS: width is max-content, the offset centers it. */
+/* Wide code: while focused (clicked, or tabbed to), a block grows past the
+   reading column to fit its longest line, centered and capped at the body
+   width (or the viewport on small screens); beyond that it scrolls. Pure CSS:
+   Hugo's <pre tabindex="0"> is focusable. The centering (left + translate) is
+   always on, so only the width changes and it can animate. js/copy-code.js
+   wraps each pre; the wrapper then carries the sizing and :focus-within
+   covers the pre and its buttons. */
 article pre,
 .code-block {
   position: relative;
   left: 50%;
   box-sizing: border-box;
-  width: max-content;
-  min-width: 100%;
+  width: 100%;
   max-width: min(900px, 100vw - 24px);
   transform: translateX(-50%);
 }
 
-/* js/copy-code.js wraps each pre; the wrapper carries the sizing instead. */
-.code-block > pre {
+article pre:focus,
+.code-block:focus-within {
+  width: max-content;
+  min-width: 100%;
+}
+
+/* Animate to and from max-content where supported (Chromium, Safari); other
+   browsers just snap. */
+@media (prefers-reduced-motion: no-preference) {
+  article pre,
+  .code-block {
+    interpolate-size: allow-keywords;
+    transition: width 0.2s ease-out;
+  }
+}
+
+article .code-block > pre,
+article .code-block > pre:focus {
   left: auto;
   width: auto;
   min-width: 0;
@@ -459,14 +478,6 @@ body > footer {
     content: " (" attr(href) ")";
     font-size: 0.85em;
     word-break: break-all;
-  }
-
-  article pre,
-  .code-block {
-    left: 0;
-    width: auto;
-    max-width: none;
-    transform: none;
   }
 
   article footer a,
